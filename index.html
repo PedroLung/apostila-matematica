@@ -277,6 +277,10 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20
 .qnum { font-family: var(--font-head); font-weight: 700; color: var(--c); }
 .lvl, .tag, .solved-tag { font-size: .74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
 .tag { background: #EEF0FA; color: var(--muted); }
+.src { font-size: .74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #1E2235; color: #fff; }
+.step-label.exam { background: #1E2235; color: #FDE68A; }
+.prova-block { background: linear-gradient(180deg, #F3F1FF, transparent); border-radius: var(--radius); padding: 18px 16px 4px; border: 1px dashed #C9C2F5; }
+.prova-note { font-size: .93rem; color: var(--muted); margin-bottom: 14px; }
 .lvl-facil { background: #E3F9EA; color: #15803D; }
 .lvl-medio { background: #FFF3D6; color: #A16207; }
 .lvl-dificil { background: #FFE4EA; color: #BE123C; }
@@ -1102,115 +1106,402 @@ window.CHAPTERS.push({
 
 </script>
 <script>
-/* Desafio Final — 50 questões com assuntos variados (t = assunto) */
+/* Questões de provas reais (ENEM, vestibulares, colégios militares, OBMEP) — enunciados adaptados,
+ * mesmos dados e mesmo gabarito oficial. Campo s = fonte.
+ * Cada grupo é anexado à última seção da aula indicada (bloco "Questões de prova").
+ */
+(function () {
+  function add(chId, lessonIdx, qs) {
+    const ch = window.CHAPTERS.find(c => c.id === chId);
+    const L = ch.lessons[lessonIdx];
+    const sec = L.sections[L.sections.length - 1];
+    qs.forEach(q => ch.questions.push(q));
+    sec.prova = (sec.prova || []).concat(qs.map(q => q.id));
+  }
+
+  /* ===================== Capítulo 10 ===================== */
+  add('cap10', 0, [
+    { id: 'p10-01', s: 'ENEM 2013', n: 'Médio',
+      q: `Um caminhão aguenta, no máximo, uma carga de <b>1 500 telhas</b> ou de <b>1 200 tijolos</b>. Ele já está carregado com 900 telhas. Quantos tijolos, no máximo, ainda podem ser colocados?`,
+      c: '480', w: ['300', '400', '600'],
+      e: `Ainda cabe o equivalente a 1 500 − 900 = 600 telhas. Como 1 500 telhas "pesam" o mesmo que 1 200 tijolos, cada telha equivale a 1 200/1 500 = 0,8 tijolo. Então 600 · 0,8 = <b>480 tijolos</b>.` },
+    { id: 'p10-02', s: 'ENEM 2015', n: 'Difícil',
+      q: `Pela fórmula de Young, a dose de remédio de uma criança é: <b>dose da criança = idade ÷ (idade + 12) × dose do adulto</b>. Um médico receitou 14 mg do remédio Y (dose de adulto: 42 mg) para uma criança. Para essa mesma criança, qual será a dose do remédio X, cuja dose de adulto é 60 mg?`,
+      c: '20 mg', w: ['15 mg', '30 mg', '40 mg'],
+      e: `Primeiro descobrimos a idade: 14 = i/(i + 12) · 42 → i/(i + 12) = 1/3 → 3i = i + 12 → <b>i = 6 anos</b>.<br>Dose de X: 6/(6 + 12) · 60 = (1/3) · 60 = <b>20 mg</b>.` }
+  ]);
+  add('cap10', 1, [
+    { id: 'p10-03', s: 'FAETEC 2012', n: 'Médio',
+      q: `Carlos resolveu 36 exercícios a mais que Nilton. Juntos, os dois resolveram 90 exercícios. Quantos exercícios Carlos resolveu?`,
+      c: '63', w: ['54', '36', '27'],
+      e: `Nilton = x, Carlos = x + 36. Então x + x + 36 = 90 → 2x = 54 → x = 27. Carlos: 27 + 36 = <b>63</b>.` },
+    { id: 'p10-04', s: 'ENEM 2000', n: 'Médio',
+      q: `Numa cidade são roubados, em média, 150 carros por ano. Os carros da marca X são roubados o dobro de vezes dos da marca Y, e as duas marcas juntas somam cerca de 60% dos roubos. Quantos carros da marca Y devem ser roubados por ano?`,
+      c: '30', w: ['20', '40', '60'],
+      e: `60% de 150 = 90 carros das duas marcas. Com X = 2Y: 2Y + Y = 90 → 3Y = 90 → <b>Y = 30</b>.` }
+  ]);
+  add('cap10', 2, [
+    { id: 'p10-05', s: 'ENEM 2011', n: 'Médio',
+      q: `Uma fábrica vende tudo o que produz. Com q unidades, ela fatura <b>5q</b> reais e tem custo de <b>2q + 12</b> reais. Qual é a quantidade <b>mínima</b> que ela deve produzir para não ter prejuízo?`,
+      c: '4', w: ['1', '3', '5'],
+      e: `Sem prejuízo: faturamento ≥ custo → 5q ≥ 2q + 12 → 3q ≥ 12 → <b>q ≥ 4</b>.` },
+    { id: 'p10-06', s: 'FGV-SP', n: 'Difícil',
+      q: `Quantos números <b>inteiros</b> x satisfazem −2 ≤ 2x + 5 ≤ 10?`,
+      c: '6', w: ['4', '7', 'Infinitos'],
+      e: `Subtraindo 5 de todos os lados: −7 ≤ 2x ≤ 5. Dividindo por 2: −3,5 ≤ x ≤ 2,5. Inteiros: −3, −2, −1, 0, 1, 2 → <b>6</b>.` },
+    { id: 'p10-07', s: 'ENEM 2020 (digital)', n: 'Difícil',
+      q: `Na eleição de um clube, o voto de sócio patrimonial vale 0,6 e o de sócio contribuinte vale 0,4. A chapa I teve 850 votos patrimoniais e 4 300 contribuintes; a chapa II teve 1 300 patrimoniais e 2 120 contribuintes. Numa nova eleição, os patrimoniais votarão igual. Qual é o <b>menor</b> número de sócios contribuintes que precisam trocar a chapa I pela II para a chapa II vencer?`,
+      c: '753', w: ['449', '866', '1 091'],
+      e: `Se x contribuintes mudam de lado: chapa II = 1 300·0,6 + (2 120 + x)·0,4 = 1 628 + 0,4x; chapa I = 850·0,6 + (4 300 − x)·0,4 = 2 230 − 0,4x.<br>II vence se 1 628 + 0,4x &gt; 2 230 − 0,4x → 0,8x &gt; 602 → x &gt; 752,5. Menor inteiro: <b>753</b>.` }
+  ]);
+  add('cap10', 3, [
+    { id: 'p10-08', s: 'Aprendizes de Marinheiro 2016', n: 'Médio',
+      q: `Um estudante pagou um lanche de R$ 8,00 com 12 moedas, todas de R$ 0,50 ou de R$ 1,00. Quantas moedas de cada tipo ele usou?`,
+      c: '8 de R$ 0,50 e 4 de R$ 1,00', w: ['4 de R$ 0,50 e 8 de R$ 1,00', '6 de cada tipo', '7 de R$ 0,50 e 5 de R$ 1,00'],
+      e: `x moedas de 0,50 e y de 1,00: x + y = 12 e 0,5x + y = 8. Subtraindo: 0,5x = 4 → x = 8, y = 4. Conferindo: 8·0,50 + 4·1 = 8 ✅` },
+    { id: 'p10-09', s: 'ENEM PPL 2015', n: 'Médio',
+      q: `Numa barraca de tiro ao alvo, cada acerto rende R$ 20,00 ao jogador e cada erro faz ele pagar R$ 10,00. Um jogador deu 80 tiros e terminou ganhando R$ 100,00. Quantos tiros ele acertou?`,
+      c: '30', w: ['36', '50', '60'],
+      e: `x acertos e y erros: x + y = 80 e 20x − 10y = 100. Com y = 80 − x: 20x − 800 + 10x = 100 → 30x = 900 → <b>x = 30</b>.` },
+    { id: 'p10-10', s: 'Aprendizes de Marinheiro 2017', n: 'Médio',
+      q: `A soma de x com o dobro de y é −7, e a diferença entre o triplo de x e y é 7. Qual é o valor de x · y?`,
+      c: '−4', w: ['−12', '−10', '−2'],
+      e: `x + 2y = −7 e 3x − y = 7. Multiplicando a 2ª por 2 e somando: 7x = 7 → x = 1. Então 1 + 2y = −7 → y = −4. Produto: <b>−4</b>.` }
+  ]);
+  add('cap10', 4, [
+    { id: 'p10-11', s: 'Cesgranrio', n: 'Médio',
+      q: `Qual é a <b>maior</b> raiz da equação −2x² + 3x + 5 = 0?`,
+      c: '2,5', w: ['1', '2', '−1'],
+      e: `Multiplicando por −1: 2x² − 3x − 5 = 0. Δ = 9 + 40 = 49. x = (3 ± 7)/4 → x = 2,5 ou x = −1. Maior: <b>2,5</b>.` },
+    { id: 'p10-12', s: 'PUC-Rio', n: 'Difícil',
+      q: `As raízes de uma equação do 2º grau são −1 e 1/3. Qual é essa equação?`,
+      c: '3x² + 2x − 1 = 0', w: ['3x² − x − 1 = 0', '3x² + x − 1 = 0', '3x² − 2x − 2 = 0'],
+      e: `Soma = −1 + 1/3 = −2/3 e produto = −1/3. Equação: x² − (soma)x + produto = 0 → x² + (2/3)x − 1/3 = 0. Multiplicando por 3: <b>3x² + 2x − 1 = 0</b>.` },
+    { id: 'p10-13', s: 'ENEM 2016', n: 'Difícil',
+      q: `A entrada de um túnel tem a forma de um arco descrito por <b>y = 9 − x²</b> (em metros), com o chão em y = 0. A área sob esse arco é 2/3 da área do retângulo que tem a mesma base e a mesma altura da entrada. Qual é a área da entrada do túnel?`,
+      c: '36 m²', w: ['18 m²', '45 m²', '54 m²'],
+      e: `O arco toca o chão quando 9 − x² = 0 → x = ±3, então a base mede 6 m. A altura máxima é em x = 0: y = 9 m. Retângulo: 6 · 9 = 54 m². Área do túnel: (2/3) · 54 = <b>36 m²</b>.` }
+  ]);
+
+  /* ===================== Capítulo 11 ===================== */
+  add('cap11', 1, [
+    { id: 'p11-01', s: 'ENEM PPL 2015', n: 'Médio',
+      q: `Num carrossel, há cavalinhos em duas circunferências com o mesmo centro: uma de raio 4 m e outra de raio 3 m. Cada sessão tem 10 voltas. Quantos metros a mais anda, por sessão, uma criança no círculo de 4 m em relação a uma no de 3 m? (π = 3)`,
+      c: '60 m', w: ['55,5 m', '175,5 m', '240 m'],
+      e: `Por volta: 2·3·4 = 24 m e 2·3·3 = 18 m → diferença de 6 m. Em 10 voltas: <b>60 m</b>.` },
+    { id: 'p11-02', s: 'ENEM 2017', n: 'Médio',
+      q: `Um sistema de irrigação gira em torno de uma base fixa e tem três torres, a 50 m, 100 m e 150 m da base. Uma volta completa leva 25 horas. Quais são as velocidades das três torres, em m/h? (π = 3)`,
+      c: '12, 24 e 36 m/h', w: ['6, 12 e 18 m/h', '2, 4 e 6 m/h', '300, 1 200 e 2 700 m/h'],
+      e: `Cada torre percorre uma circunferência: 2·3·50 = 300 m, 2·3·100 = 600 m e 2·3·150 = 900 m. Divididos por 25 h: <b>12, 24 e 36 m/h</b>.` },
+    { id: 'p11-03', s: 'ENEM 2010', n: 'Difícil',
+      q: `Para arrastar um bloco de pedra, ele é colocado sobre rolos cilíndricos de raio R. Quando um rolo dá <b>uma volta completa</b>, sem escorregar no chão nem no bloco, quanto o bloco avança?`,
+      c: '4πR', w: ['πR', '2πR', '2R'],
+      e: `O rolo avança 2πR em relação ao chão (uma volta). Além disso, o bloco "rola" sobre o topo do rolo e avança mais 2πR em relação a ele. Total: 2πR + 2πR = <b>4πR</b>.` }
+  ]);
+  add('cap11', 2, [
+    { id: 'p11-04', s: 'ENEM 2019', n: 'Médio',
+      q: `Num condomínio há uma área pavimentada circular de 6 m de diâmetro. Ela será ampliada, ainda circular, aumentando o diâmetro em 8 m, sem mexer no piso já existente. Há material em estoque para pavimentar mais 100 m². (π = 3). O estoque:`,
+      c: 'Não será suficiente: a nova área a pavimentar mede 120 m²',
+      w: ['Será suficiente: a nova área a pavimentar mede 48 m²', 'Será suficiente: a nova área a pavimentar mede 24 m²', 'Não será suficiente: a nova área a pavimentar mede 108 m²'],
+      e: `Raio antigo: 3 m. Novo diâmetro: 14 m → raio 7 m. Área a pavimentar (coroa): 3·7² − 3·3² = 147 − 27 = <b>120 m²</b> &gt; 100 m². Não é suficiente.` },
+    { id: 'p11-05', s: 'ENEM 2015', n: 'Difícil',
+      q: `Duas antenas cobrem regiões circulares de raio 2 km cada, que se tocam num ponto O. Elas serão trocadas por uma única antena em O, cuja região circular envolve as duas antigas, tocando-as por fora (raio 4 km). Quanto aumentou a área de cobertura?`,
+      c: '8π km²', w: ['12π km²', '16π km²', '32π km²'],
+      e: `Antes: 2 · π · 2² = 8π. Depois: π · 4² = 16π. Aumento: 16π − 8π = <b>8π km²</b>.` },
+    { id: 'p11-06', s: 'ENEM 2023', n: 'Médio',
+      q: `Num desenho, a lua é um círculo e o telhado de uma torre é um triângulo equilátero que cobre parte dela. Um vértice do triângulo fica exatamente no centro da lua, e os dois lados que saem desse vértice ultrapassam a borda da lua. A parte escondida da lua tem a forma de um:`,
+      c: 'Setor circular', w: ['Segmento circular', 'Triângulo isósceles', 'Arco de circunferência'],
+      e: `A região escondida é limitada por dois raios (os lados do triângulo saindo do centro) e por um arco da lua: isso é um <b>setor circular</b> (de 60°, o ângulo do triângulo equilátero).` }
+  ]);
+  add('cap11', 3, [
+    { id: 'p11-07', s: 'ENEM PPL 2019', n: 'Difícil',
+      q: `Numa pista circular de raio 0,3 km estão os pontos P, Q e R. O segmento RP é um diâmetro e o ângulo PRQ mede 36°. Qual é a distância de P até Q andando pela pista (pelo menor arco)?`,
+      c: '0,12π km', w: ['0,06π km', '0,03π km', '0,18π km'],
+      e: `PRQ é ângulo inscrito de 36° → o arco PQ mede 72°. Comprimento: (72/360) · 2π · 0,3 = 0,2 · 0,6π = <b>0,12π km</b>.` },
+    { id: 'p11-08', s: 'ENEM 2012', n: 'Difícil',
+      q: `Quatro círculos de raio r estão dispostos de modo que cada um toca (é tangente a) dois vizinhos; seus centros formam um losango de lado 2r. Os raios de dois círculos opostos são dobrados, mantendo as tangências. De quanto aumenta o perímetro do losango?`,
+      c: '50%', w: ['100%', '150%', '200%'],
+      e: `Centros de círculos tangentes ficam à distância da soma dos raios. Antes: lado 2r, perímetro 8r. Depois: lado r + 2r = 3r, perímetro 12r. Aumento: 4r/8r = <b>50%</b>.` }
+  ]);
+
+  /* ===================== Capítulo 12 ===================== */
+  add('cap12', 0, [
+    { id: 'p12-01', s: 'ENEM 2010', n: 'Médio',
+      q: `Um telescópio terá um espelho de 42 m de diâmetro. Considerando a pupila do olho humano com 2,1 cm de diâmetro, qual é a razão entre o diâmetro do olho e o do espelho?`,
+      c: '1 : 2 000', w: ['1 : 20', '1 : 200', '1 : 1 000'],
+      e: `Mesma unidade: 42 m = 4 200 cm. Razão: 2,1/4 200 = <b>1/2 000</b>.` },
+    { id: 'p12-02', s: 'ENEM 2011', n: 'Médio',
+      q: `A caatinga ocupa quase 800 mil km² e tem cerca de 20 milhões de habitantes. Qual é a densidade demográfica aproximada?`,
+      c: '25 hab/km²', w: ['250 hab/km²', '2,5 hab/km²', '0,25 hab/km²'],
+      e: `20 000 000 ÷ 800 000 = <b>25 hab/km²</b>.` },
+    { id: 'p12-03', s: 'ENEM 2011', n: 'Médio',
+      q: `Duas cidades estão a 2 000 km de distância em linha reta. Num mapa, essa distância aparece com 8 cm. Qual é a escala do mapa?`,
+      c: '1 : 25 000 000', w: ['1 : 250 000', '1 : 2 500 000', '1 : 25 000'],
+      e: `2 000 km = 200 000 000 cm. Escala: 8 : 200 000 000 = <b>1 : 25 000 000</b>.` },
+    { id: 'p12-04', s: 'ENEM 2011', n: 'Médio',
+      q: `Uma quadra mede 28 m por 12 m. Qual será o tamanho da maquete dessa quadra na escala 1 : 250?`,
+      c: '11,2 cm por 4,8 cm', w: ['7,0 cm por 3,0 cm', '28,0 cm por 12,0 cm', '70,0 cm por 30,0 cm'],
+      e: `2 800 cm ÷ 250 = <b>11,2 cm</b> e 1 200 cm ÷ 250 = <b>4,8 cm</b>.` }
+  ]);
+  add('cap12', 1, [
+    { id: 'p12-05', s: 'ENEM 2013', n: 'Médio',
+      q: `Um concreto é feito com 1 parte de cimento, 4 de areia e 2 de brita. Um caminhão-betoneira leva 14 m³ desse concreto. Quantos m³ de cimento há nele?`,
+      c: '2,00 m³', w: ['1,75 m³', '2,33 m³', '4,00 m³'],
+      e: `1 + 4 + 2 = 7 partes. Cada parte: 14 ÷ 7 = 2 m³. Cimento (1 parte) = <b>2 m³</b>.` },
+    { id: 'p12-06', s: 'ENEM 2012', n: 'Difícil',
+      q: `José, Carlos e Paulo levavam laranjas divididas na razão 6 : 5 : 4. Numa segunda parte do caminho, a divisão mudou para 4 : 4 : 2, e um deles passou a carregar 50 laranjas a mais. Quantas laranjas cada um (José, Carlos, Paulo) levou na segunda parte?`,
+      c: '300, 300 e 150', w: ['600, 550 e 350', '300, 250 e 200', '200, 200 e 100'],
+      e: `Total T. Carlos passou de 5/15 = 1/3 para 4/10 = 2/5 de T (José ficou igual: 6/15 = 4/10; Paulo diminuiu). Então 2T/5 − T/3 = 50 → T/15 = 50 → T = 750. Segunda parte: 4/10, 4/10 e 2/10 de 750 = <b>300, 300 e 150</b>.` }
+  ]);
+  add('cap12', 2, [
+    { id: 'p12-07', s: 'ENEM 2014', n: 'Difícil',
+      q: `A altura de uma porta vai aumentar 1/8, mantendo a mesma espessura e a <b>mesma área</b>. Qual é a razão entre a nova largura e a largura antiga?`,
+      c: '8/9', w: ['9/8', '7/8', '1/8'],
+      e: `Área constante → altura e largura são <b>inversamente proporcionais</b>. A altura foi multiplicada por 1 + 1/8 = 9/8, então a largura é multiplicada pelo inverso: <b>8/9</b>.` }
+  ]);
+  add('cap12', 3, [
+    { id: 'p12-08', s: 'ENEM 2012', n: 'Médio',
+      q: `A bula recomenda 5 gotas para cada 2 kg de massa corporal, a cada 8 horas. Uma mãe deu corretamente 30 gotas ao filho. Qual é a massa da criança?`,
+      c: '12 kg', w: ['16 kg', '24 kg', '75 kg'],
+      e: `5 gotas → 2 kg; 30 gotas → x. 5x = 60 → <b>x = 12 kg</b>.` },
+    { id: 'p12-09', s: 'ENEM 2014', n: 'Médio',
+      q: `Um estádio vendeu 45 000 ingressos. Há 5 portões com 4 catracas cada, e cada pessoa leva 2 segundos para passar por uma catraca. Qual é o tempo mínimo para todos entrarem?`,
+      c: '1 h 15 min', w: ['1 h', '5 h', '6 h 15 min'],
+      e: `5 · 4 = 20 catracas → 45 000 ÷ 20 = 2 250 pessoas por catraca. 2 250 · 2 s = 4 500 s = 75 min = <b>1 h 15 min</b>.` },
+    { id: 'p12-10', s: 'ENEM 2009', n: 'Difícil',
+      q: `Numa campanha de 30 dias, nos 10 primeiros dias 20 alunos trabalharam 3 h por dia e arrecadaram 12 kg de alimento por dia. Nos 20 dias restantes, 50 alunos trabalharam 4 h por dia, no mesmo ritmo. Qual foi o total arrecadado?`,
+      c: '920 kg', w: ['800 kg', '720 kg', '570 kg'],
+      e: `Ritmo: 12 kg ÷ (20 · 3) = 0,2 kg por aluno-hora. Depois: 50 · 4 · 0,2 = 40 kg/dia → 20 dias = 800 kg. Primeiros 10 dias: 120 kg. Total: <b>920 kg</b> (cuidado: 800 kg é só a 2ª parte!).` },
+    { id: 'p12-11', s: 'ENEM 2015 (2ª aplicação)', n: 'Difícil',
+      q: `Uma fábrica tem 36 costureiras que fazem 5 400 camisas por dia trabalhando 6 h por dia. A demanda subiu para 21 600 camisas por dia e a equipe passou a ter 96 costureiras. Quantas horas por dia elas precisarão trabalhar?`,
+      c: '9 h', w: ['1 h 30 min', '2 h 15 min', '16 h'],
+      e: `Camisas = k · pessoas · horas → 5 400 = k · 36 · 6 → k = 25 camisas por pessoa-hora. 21 600 = 25 · 96 · h → h = 21 600 ÷ 2 400 = <b>9 h</b>.` }
+  ]);
+  add('cap12', 4, [
+    { id: 'p12-12', s: 'ENEM 2013', n: 'Médio',
+      q: `Uma pessoa comprou ações por R$ 26 000,00 e vendeu por R$ 34 000,00. Ela paga imposto de 15% sobre o lucro. Quanto pagará de imposto?`,
+      c: 'R$ 1 200,00', w: ['R$ 900,00', 'R$ 2 100,00', 'R$ 5 100,00'],
+      e: `Lucro: 34 000 − 26 000 = 8 000. Imposto: 15% de 8 000 = <b>R$ 1 200,00</b> (o imposto é sobre o lucro, não sobre o valor da venda!).` },
+    { id: 'p12-13', s: 'ENEM 2013', n: 'Médio',
+      q: `Um produto de R$ 50,00 está com 20% de desconto. Quem tem cartão fidelidade ganha mais 10% de desconto sobre o preço já reduzido. Um cliente sem cartão comprou o produto. Quanto ele teria economizado a mais se tivesse o cartão?`,
+      c: 'R$ 4,00', w: ['R$ 5,00', 'R$ 10,00', 'R$ 15,00'],
+      e: `Com 20%: 0,8 · 50 = R$ 40,00. Mais 10% sobre 40: <b>R$ 4,00</b>. (Os descontos não se somam como 30% de 50!)` },
+    { id: 'p12-14', s: 'ENEM 2013', n: 'Difícil',
+      q: `Uma peça de cerâmica retangular de 30 cm por 15 cm encolhe 20% em cada lado ao ir ao forno. Qual é a redução percentual da área?`,
+      c: '36%', w: ['4%', '20%', '64%'],
+      e: `Cada lado fica com 80%: área nova = 0,8 · 0,8 = 0,64 da original. Redução: 1 − 0,64 = <b>36%</b>. (450 cm² → 288 cm²)` }
+  ]);
+})();
+
+</script>
+<script>
+/* Desafio Final — 50 questões de provas reais (enunciados adaptados, mesmos dados e gabarito oficial).
+ * Ordem: das médias para as mais difíceis. t = assunto, s = fonte.
+ */
 window.FINAL_QUESTIONS = [
-  // ---------- Equações e inequações ----------
-  { id: 'f-01', t: 'Equações', n: 'Fácil', q: `Resolva: <b>4x − 9 = 3x + 2</b>`, c: 'x = 11', w: ['x = −7', 'x = 7', 'x = 1'],
-    e: `4x − 3x = 2 + 9 → <b>x = 11</b>.` },
-  { id: 'f-02', t: 'Equações', n: 'Fácil', q: `Resolva: <b>7 − 2x = 15</b>`, c: 'x = −4', w: ['x = 4', 'x = −11', 'x = 11'],
-    e: `−2x = 15 − 7 → −2x = 8 → x = 8 ÷ (−2) = <b>−4</b>.` },
-  { id: 'f-03', t: 'Equações', n: 'Médio', q: `Resolva: <b>3(x + 2) − 2(x − 1) = 15</b>`, c: 'x = 7', w: ['x = 9', 'x = 11', 'x = 5'],
-    e: `3x + 6 − 2x + 2 = 15 (atenção: −2 · (−1) = +2) → x + 8 = 15 → <b>x = 7</b>.` },
-  { id: 'f-04', t: 'Equações', n: 'Médio', q: `A metade de um número somada com a sua terça parte é 30. Que número é esse?`, c: '36', w: ['30', '60', '18'],
-    e: `x/2 + x/3 = 30. MMC = 6: 3x + 2x = 180 → 5x = 180 → <b>x = 36</b>. (18 + 12 = 30 ✅)` },
-  { id: 'f-05', t: 'Inequações', n: 'Médio', q: `Resolva: <b>5 − x &lt; 2</b>`, c: 'x > 3', w: ['x < 3', 'x > −3', 'x < −3'],
-    e: `−x &lt; −3. Multiplicando por −1, o sinal vira: <b>x &gt; 3</b>.` },
-  { id: 'f-06', t: 'Inequações', n: 'Médio', q: `Quantos números inteiros <b>positivos</b> satisfazem 3x − 2 ≤ 13?`, c: '5', w: ['4', '6', '15'],
-    e: `3x ≤ 15 → x ≤ 5. Inteiros positivos: 1, 2, 3, 4, 5 → <b>5 números</b>.` },
-  { id: 'f-07', t: 'Sistemas', n: 'Médio', q: `Se <b>x + y = 12</b> e <b>2x − y = 9</b>, quanto vale x · y?`, c: '35', w: ['12', '30', '42'],
-    e: `Somando: 3x = 21 → x = 7. Então y = 12 − 7 = 5. x · y = 7 · 5 = <b>35</b>.` },
-  { id: 'f-08', t: 'Sistemas', n: 'Fácil', q: `Resolva: <b>3x + y = 11</b> e <b>x + y = 5</b>`, c: 'x = 3 e y = 2', w: ['x = 2 e y = 3', 'x = 2 e y = 5', 'x = 4 e y = 1'],
-    e: `Subtraindo a 2ª da 1ª: 2x = 6 → x = 3. Então y = 5 − 3 = 2. Resposta: <b>x = 3 e y = 2</b>.` },
-  { id: 'f-09', t: 'Sistemas', n: 'Médio', q: `Num sítio há galinhas e coelhos: são 30 cabeças e 80 patas. Quantos coelhos há?`, c: '10', w: ['20', '15', '25'],
-    e: `g + c = 30 e 2g + 4c = 80. Da 1ª: g = 30 − c → 60 − 2c + 4c = 80 → 2c = 20 → <b>c = 10</b>.` },
-  { id: 'f-10', t: 'Sistemas', n: 'Estilo ENEM', q: `Um show vendeu 50 ingressos: inteiras a R$ 20,00 e meias a R$ 10,00, arrecadando R$ 700,00. Quantas meias-entradas foram vendidas?`, c: '30', w: ['20', '25', '35'],
-    e: `i + m = 50 e 20i + 10m = 700 (÷10: 2i + m = 70). Subtraindo: i = 20. Logo m = <b>30</b>.` },
-  { id: 'f-11', t: 'Equação do 2º grau', n: 'Fácil', q: `Resolva: <b>x² = 81</b>`, c: 'x = 9 ou x = −9', w: ['Apenas x = 9', 'x = 40,5', 'x = 81 ou x = −81'],
-    e: `x = ±√81 → <b>x = 9 ou x = −9</b>.` },
-  { id: 'f-12', t: 'Equação do 2º grau', n: 'Médio', q: `Resolva: <b>x² − 7x + 12 = 0</b>`, c: 'x = 3 ou x = 4', w: ['x = −3 ou x = −4', 'x = 2 ou x = 6', 'x = 1 ou x = 12'],
-    e: `Δ = 49 − 48 = 1 → x = (7 ± 1)/2 → <b>4 ou 3</b>. (Soma 7, produto 12 ✅)` },
-  { id: 'f-13', t: 'Equação do 2º grau', n: 'Fácil', q: `Resolva: <b>3x² − 12 = 0</b>`, c: 'x = 2 ou x = −2', w: ['x = 4 ou x = −4', 'Apenas x = 2', 'x = 12 ou x = −12'],
-    e: `3x² = 12 → x² = 4 → <b>x = ±2</b>.` },
-  { id: 'f-14', t: 'Equação do 2º grau', n: 'Médio', q: `Quantas raízes reais <b>distintas</b> tem a equação x² − 6x + 9 = 0?`, c: 'Uma (as duas raízes são iguais)', w: ['Duas', 'Nenhuma', 'Três'],
-    e: `Δ = 36 − 36 = 0 → raiz dupla, x = 3. Só existe <b>um</b> valor.` },
-  { id: 'f-15', t: 'Equação do 2º grau', n: 'Difícil', q: `Qual é o <b>produto</b> das raízes de x² − 3x − 10 = 0?`, c: '−10', w: ['10', '3', '−3'],
-    e: `Produto = c/a = −10/1 = <b>−10</b>. (As raízes são 5 e −2: 5 · (−2) = −10.)` },
-  { id: 'f-16', t: 'Equação do 2º grau', n: 'Fácil', q: `Um quadrado tem área de 64 m². Qual é o seu perímetro?`, c: '32 m', w: ['16 m', '8 m', '256 m'],
-    e: `x² = 64 → x = 8 m (medida positiva). Perímetro = 4 · 8 = <b>32 m</b>.` },
-  { id: 'f-17', t: 'Equação do 2º grau', n: 'Médio', q: `O quadrado de um número é igual ao seu triplo. Sabendo que o número não é zero, qual é ele?`, c: '3', w: ['9', '1', '6'],
-    e: `x² = 3x → x² − 3x = 0 → x(x − 3) = 0 → x = 0 ou x = 3. Como não é zero: <b>3</b>.` },
-  { id: 'f-18', t: 'Equação do 2º grau', n: 'Estilo ENEM', q: `Um terreno retangular tem 10 m a mais de comprimento que de largura e área de 200 m². Qual é a largura?`, c: '10 m', w: ['20 m', '15 m', '8 m'],
-    e: `x(x + 10) = 200 → x² + 10x − 200 = 0. Δ = 100 + 800 = 900 → x = (−10 ± 30)/2 → x = 10 (o −20 não serve). Largura <b>10 m</b>.` },
+  // ---------------- Médias ----------------
+  { id: 'f-01', t: 'Razão', s: 'ENEM 2010', n: 'Médio',
+    q: `Netuno tem volume equivalente a 58 Terras, e Júpiter tem volume equivalente a 23 Netunos. Quantas Terras caberiam em Júpiter?`,
+    c: '1 334', w: ['406', '4 002', '28 014'],
+    e: `23 · 58 = <b>1 334</b>.` },
+  { id: 'f-02', t: 'Formas circulares', s: 'ENEM 2016', n: 'Médio',
+    q: `A roda-gigante London Eye tem 443 pés de diâmetro. Sabendo que 1 pé = 12 polegadas e 1 polegada = 2,54 cm, qual é o diâmetro aproximado em metros?`,
+    c: '135 m', w: ['113 m', '145 m', '94 m'],
+    e: `443 · 12 = 5 316 polegadas. 5 316 · 2,54 ≈ 13 503 cm ≈ <b>135 m</b>.` },
+  { id: 'f-03', t: 'Formas circulares', s: 'ENEM 2011', n: 'Médio',
+    q: `Uma pista de atletismo tem 8 raias. Cada volta tem duas retas iguais e duas semicircunferências; a raia 1 é a mais interna. Se todos largassem do mesmo ponto e dessem uma volta completa, qual corredor seria favorecido?`,
+    c: 'O da raia 1 (a mais interna)', w: ['O da raia 8 (a mais externa)', 'O da raia 4', 'Ninguém: todas as raias têm o mesmo comprimento'],
+    e: `As retas são iguais para todos, mas as curvas têm comprimento 2πR. Quanto menor o raio, menor a volta: <b>raia 1</b>. Por isso, nas provas reais, as largadas são escalonadas.` },
+  { id: 'f-04', t: 'Escala', s: 'ENEM 2012', n: 'Médio',
+    q: `Um professor desenhou, com 60 cm de comprimento, um percurso real de 420 km (10 maratonas de 42 km). Qual é a escala do desenho?`,
+    c: '1 : 700 000', w: ['1 : 7 000', '1 : 70 000', '1 : 7 000 000'],
+    e: `420 km = 42 000 000 cm. 60 : 42 000 000 = <b>1 : 700 000</b>.` },
+  { id: 'f-05', t: 'Razão', s: 'ENEM 2014', n: 'Médio',
+    q: `Num campeonato de boliche, o melhor jogador é o que tem a maior razão entre strikes e jogadas. I: 50 em 85; II: 40 em 65; III: 20 em 65; IV: 30 em 40; V: 48 em 90. Quem teve o melhor desempenho?`,
+    c: 'IV', w: ['I', 'II', 'V'],
+    e: `I ≈ 0,59; II ≈ 0,62; III ≈ 0,31; IV = 0,75; V ≈ 0,53. Maior: <b>IV</b>.` },
+  { id: 'f-06', t: 'Razão', s: 'ENEM 2016', n: 'Médio',
+    q: `Filtros de água deixam passar contaminantes: F1 deixou 18 mg em 6 dias; F2, 15 mg em 3 dias; F3, 18 mg em 4 dias; F4, 6 mg em 3 dias; F5, 3 mg em 2 dias. Será descartado o que tiver a maior razão mg/dia. Qual?`,
+    c: 'F2', w: ['F1', 'F3', 'F5'],
+    e: `F1 = 3; <b>F2 = 5</b>; F3 = 4,5; F4 = 2; F5 = 1,5 mg/dia.` },
+  { id: 'f-07', t: 'Proporção', s: 'ENEM 2014', n: 'Médio',
+    q: `Uma ponte aguenta no máximo 12 toneladas. O pilar central recebe 60% da carga e o restante se divide igualmente entre os dois pilares das pontas. Quais são as cargas máximas (ponta, centro, ponta)?`,
+    c: '2,4 t; 7,2 t; 2,4 t', w: ['3,0 t; 6,0 t; 3,0 t', '1,8 t; 8,4 t; 1,8 t', '3,6 t; 4,8 t; 3,6 t'],
+    e: `Centro: 60% de 12 = 7,2 t. Sobram 4,8 t ÷ 2 = <b>2,4 t</b> em cada ponta.` },
+  { id: 'f-08', t: 'Regra de três', s: 'ENEM 2013', n: 'Médio',
+    q: `Uma torneira pingou da meia-noite às 6 h da manhã, uma gota a cada 3 segundos. Cada gota tem 0,2 mL. Quantos litros foram desperdiçados, aproximadamente?`,
+    c: '1,4 L', w: ['0,2 L', '12,9 L', '64,8 L'],
+    e: `6 h = 21 600 s → 7 200 gotas. 7 200 · 0,2 = 1 440 mL ≈ <b>1,4 L</b>.` },
+  { id: 'f-09', t: 'Regra de três', s: 'ENEM 2012', n: 'Médio',
+    q: `Para ar-condicionado: 600 BTU/h por m² (para até 2 pessoas), mais 600 BTU/h por pessoa extra e mais 600 BTU/h por aparelho eletrônico. Qual a capacidade mínima para uma sala de 4 m × 5 m, com 4 pessoas e uma TV?`,
+    c: '13 800 BTU/h', w: ['12 000 BTU/h', '12 600 BTU/h', '15 000 BTU/h'],
+    e: `Área 20 m² → 12 000. 2 pessoas extras → 1 200. TV → 600. Total: <b>13 800 BTU/h</b>.` },
+  { id: 'f-10', t: 'Porcentagem', s: 'ENEM 2014', n: 'Médio',
+    q: `O Brasil tem cerca de 853 milhões de hectares, dos quais 80 milhões são usados na agricultura. Qual é a porcentagem aproximada?`,
+    c: '9,4%', w: ['10,7%', '8,0%', '28,6%'],
+    e: `80 ÷ 853 ≈ 0,094 = <b>9,4%</b>.` },
+  { id: 'f-11', t: 'Porcentagem', s: 'ENEM 2010', n: 'Médio',
+    q: `O lucro de uma empresa foi de R$ 132 000 em 2008 e R$ 145 000 em 2009. O crescimento é classificado como: insuficiente (menos de 1%), regular (1% a 5%), bom (5% a 10%), ótimo (10% a 20%) ou excelente (20% ou mais). Qual a classificação de 2009?`,
+    c: 'Bom', w: ['Regular', 'Ótimo', 'Excelente'],
+    e: `Aumento: 13 000 ÷ 132 000 ≈ 9,85% → entre 5% e 10%: <b>bom</b>.` },
+  { id: 'f-12', t: 'Porcentagem', s: 'ENEM PPL 2023', n: 'Médio',
+    q: `Um vendedor comprou uma caixa com 25 chocolates por R$ 5,00. Comeu 5 e quer vender os 20 restantes tendo 20% de lucro sobre o preço da caixa. Qual deve ser o preço de cada chocolate?`,
+    c: 'R$ 0,30', w: ['R$ 0,20', 'R$ 0,24', 'R$ 0,40'],
+    e: `Quer receber 5 · 1,2 = R$ 6,00 com 20 chocolates: 6 ÷ 20 = <b>R$ 0,30</b>.` },
+  { id: 'f-13', t: 'Regra de três', s: 'ENEM 2019', n: 'Médio',
+    q: `Cada pacote de um produto prepara 2,7 L. Uma banheira de 0,3 m³ será enchida até 80% da capacidade. Qual é o número mínimo de pacotes?`,
+    c: '89', w: ['12', '112', '134'],
+    e: `0,3 m³ = 300 L; 80% = 240 L. 240 ÷ 2,7 ≈ 88,9 → <b>89 pacotes</b> (88 não chega).` },
+  { id: 'f-14', t: 'Regra de três', s: 'ENEM 2013', n: 'Médio',
+    q: `Um reservatório de 900 m³ cheio é esvaziado por 6 ralos iguais em 6 horas. Outro reservatório, de 500 m³, deve ser esvaziado em 4 horas com ralos iguais a esses. Quantos ralos são necessários?`,
+    c: '5', w: ['2', '4', '8'],
+    e: `Cada ralo escoa 900 ÷ (6 · 6) = 25 m³/h. Novo: 500 ÷ (4 · 25) = <b>5 ralos</b>.` },
+  { id: 'f-15', t: 'Inequações', s: 'UNESP', n: 'Médio',
+    q: `O DJ Carlos cobra R$ 100 fixos + R$ 20 por hora. O DJ Daniel cobra R$ 55 fixos + R$ 35 por hora. Qual é a duração <b>máxima</b> da festa para que Daniel não fique mais caro que Carlos?`,
+    c: '3 horas', w: ['2 horas', '4 horas', '5 horas'],
+    e: `55 + 35h ≤ 100 + 20h → 15h ≤ 45 → <b>h ≤ 3</b>. Com 3 h, ambos cobram R$ 160.` },
+  { id: 'f-16', t: 'Inequações', s: 'ENEM 2015', n: 'Médio',
+    q: `Uma caneta de insulina usa refil de 3 mL; cada unidade de insulina tem 0,01 mL. Antes de cada aplicação, descartam-se 2 unidades; a dose é de 10 unidades. Qual é o número máximo de aplicações por refil?`,
+    c: '25', w: ['15', '13', '12'],
+    e: `Cada aplicação gasta 12 unidades = 0,12 mL. 3 ÷ 0,12 = <b>25</b> aplicações.` },
+  { id: 'f-17', t: 'Equações', s: 'ENEM 2010', n: 'Médio',
+    q: `No salto triplo, o 2º salto foi 1,2 m menor que o 1º, e o 3º foi 1,5 m menor que o 2º. Para atingir 17,4 m no total, o 1º salto deve estar entre:`,
+    c: '7,0 m e 8,0 m', w: ['5,0 m e 6,0 m', '6,0 m e 7,0 m', '8,0 m e 9,0 m'],
+    e: `x + (x − 1,2) + (x − 2,7) = 17,4 → 3x − 3,9 = 17,4 → x = 7,1 m → entre <b>7 e 8 m</b>.` },
+  { id: 'f-18', t: 'Regra de três', s: 'ENEM 2016', n: 'Médio',
+    q: `Num hospital, cada doador dá 450 mL de sangue. De cada 60 mL de sangue extraem-se 40 mL de plasma, guardado em bolsas de 250 mL. Na semana, 100 pessoas doaram, e cada freezer guarda 50 bolsas. Quantos freezers, no mínimo, são necessários?`,
+    c: '3', w: ['2', '4', '6'],
+    e: `Sangue: 45 000 mL → plasma: 45 000 · 40/60 = 30 000 mL → 120 bolsas → 120 ÷ 50 = 2,4 → <b>3 freezers</b>.` },
 
-  // ---------- Formas circulares ----------
-  { id: 'f-19', t: 'Formas circulares', n: 'Fácil', q: `Qual é o comprimento de uma circunferência de raio 6 cm? (π = 3,14)`, c: '37,68 cm', w: ['18,84 cm', '113,04 cm', '75,36 cm'],
-    e: `C = 2 · 3,14 · 6 = <b>37,68 cm</b>.` },
-  { id: 'f-20', t: 'Formas circulares', n: 'Fácil', q: `Qual é a área de um círculo de diâmetro 10 cm? (π = 3,14)`, c: '78,5 cm²', w: ['314 cm²', '31,4 cm²', '15,7 cm²'],
-    e: `r = 5 cm → A = 3,14 · 25 = <b>78,5 cm²</b>.` },
-  { id: 'f-21', t: 'Formas circulares', n: 'Médio', q: `Uma circunferência tem 31,4 m de comprimento. Qual é o seu diâmetro? (π = 3,14)`, c: '10 m', w: ['5 m', '20 m', '3,14 m'],
-    e: `C = π · d → 31,4 = 3,14 · d → <b>d = 10 m</b>.` },
-  { id: 'f-22', t: 'Formas circulares', n: 'Fácil', q: `Uma moeda de raio 1 cm rola dando uma volta completa. Quanto ela anda? (π = 3,14)`, c: '6,28 cm', w: ['3,14 cm', '1 cm', '12,56 cm'],
-    e: `Uma volta = comprimento: C = 2 · 3,14 · 1 = <b>6,28 cm</b>.` },
-  { id: 'f-23', t: 'Formas circulares', n: 'Médio', q: `Se o raio de uma circunferência triplicar, o seu comprimento:`, c: 'Triplica', w: ['Fica 9 vezes maior', 'Fica 6 vezes maior', 'Não muda'],
-    e: `C = 2πr é diretamente proporcional ao raio: raio × 3 → comprimento × 3. (A área é que ficaria 9 vezes maior.)` },
-  { id: 'f-24', t: 'Formas circulares', n: 'Médio', q: `Se o raio de um círculo triplicar, a sua área:`, c: 'Fica 9 vezes maior', w: ['Triplica', 'Fica 6 vezes maior', 'Fica 27 vezes maior'],
-    e: `A = π · (3r)² = π · 9r² → <b>9 vezes maior</b>.` },
-  { id: 'f-25', t: 'Formas circulares', n: 'Fácil', q: `Um ângulo central mede 120°. Quanto mede o ângulo inscrito que enxerga o mesmo arco?`, c: '60°', w: ['120°', '240°', '30°'],
-    e: `Inscrito = central ÷ 2 = <b>60°</b>.` },
-  { id: 'f-26', t: 'Formas circulares', n: 'Médio', q: `Um triângulo está inscrito numa circunferência e um de seus lados é um diâmetro. Esse triângulo é:`, c: 'Retângulo', w: ['Equilátero', 'Obtusângulo', 'Sempre isósceles'],
-    e: `O ângulo oposto ao diâmetro é inscrito em uma semicircunferência e mede 90°. Logo, o triângulo é <b>retângulo</b>.` },
-  { id: 'f-27', t: 'Formas circulares', n: 'Fácil', q: `Uma circunferência tem raio 5 cm, e uma reta está a 8 cm do centro. A reta é:`, c: 'Externa', w: ['Secante', 'Tangente', 'Passa pelo centro'],
-    e: `d = 8 &gt; r = 5 → a reta não toca a circunferência: <b>externa</b>.` },
-  { id: 'f-28', t: 'Formas circulares', n: 'Médio', q: `Calcule a área da coroa circular entre círculos concêntricos de raios 2 m e 4 m. (π = 3)`, c: '36 m²', w: ['12 m²', '48 m²', '24 m²'],
-    e: `A = π(R² − r²) = 3 · (16 − 4) = 3 · 12 = <b>36 m²</b>.` },
-  { id: 'f-29', t: 'Formas circulares', n: 'Médio', q: `O ponteiro dos minutos de um relógio mede 10 cm. Quantos centímetros a ponta dele percorre em 1 hora? (π = 3,14)`, c: '62,8 cm', w: ['31,4 cm', '314 cm', '15,7 cm'],
-    e: `Em 1 hora o ponteiro dá 1 volta completa: C = 2 · 3,14 · 10 = <b>62,8 cm</b>.` },
-  { id: 'f-30', t: 'Formas circulares', n: 'Estilo ENEM', q: `Um jardim circular de 8 m de diâmetro será coberto com grama que custa R$ 10,00 o m². Qual será o gasto? (π = 3)`, c: 'R$ 480,00', w: ['R$ 240,00', 'R$ 1 920,00', 'R$ 960,00'],
-    e: `r = 4 m → A = 3 · 16 = 48 m². Custo = 48 · 10 = <b>R$ 480,00</b>. (Usar 8 como raio dá R$ 1 920 — pegadinha.)` },
-
-  // ---------- Proporção ----------
-  { id: 'f-31', t: 'Proporção', n: 'Fácil', q: `A razão 0,75 escrita como fração irredutível é:`, c: '3/4', w: ['7/5', '75/10', '4/3'],
-    e: `0,75 = 75/100. Dividindo por 25: <b>3/4</b>.` },
-  { id: 'f-32', t: 'Proporção', n: 'Médio', q: `Numa planta de escala 1 : 200, uma parede mede 5 cm. Qual é o comprimento real?`, c: '10 m', w: ['1 m', '100 m', '2,5 m'],
-    e: `5 · 200 = 1 000 cm = <b>10 m</b>.` },
-  { id: 'f-33', t: 'Proporção', n: 'Médio', q: `Se a/b = 3/5 e a + b = 40, quanto vale a?`, c: '15', w: ['25', '24', '8'],
-    e: `3 + 5 = 8 partes. Cada parte = 40 ÷ 8 = 5. a = 3 · 5 = <b>15</b> (e b = 25).` },
-  { id: 'f-34', t: 'Proporção', n: 'Fácil', q: `Na proporção x/6 = 10/15, quanto vale x?`, c: '4', w: ['9', '25', '2,5'],
-    e: `15x = 60 → <b>x = 4</b>.` },
-  { id: 'f-35', t: 'Proporção', n: 'Fácil', q: `3 cadernos custam R$ 21,00. Quanto custam 7 cadernos iguais?`, c: 'R$ 49,00', w: ['R$ 42,00', 'R$ 56,00', 'R$ 35,00'],
-    e: `Cada caderno: 21 ÷ 3 = R$ 7. Sete cadernos: 7 · 7 = <b>R$ 49,00</b>.` },
-  { id: 'f-36', t: 'Proporção', n: 'Médio', q: `4 pintores pintam um prédio em 9 dias. Em quantos dias 6 pintores pintariam o mesmo prédio?`, c: '6 dias', w: ['13,5 dias', '8 dias', '4 dias'],
-    e: `Inversa: 4 · 9 = 6 · x → 36 = 6x → <b>x = 6 dias</b>.` },
-  { id: 'f-37', t: 'Proporção', n: 'Médio', q: `Uma torneira com vazão de 15 L/min enche uma caixa em 40 min. Com vazão de 20 L/min, quanto tempo leva?`, c: '30 min', w: ['53 min', '35 min', '25 min'],
-    e: `Volume = 15 · 40 = 600 L. Tempo = 600 ÷ 20 = <b>30 min</b>.` },
-  { id: 'f-38', t: 'Proporção', n: 'Difícil', q: `5 costureiras fazem 60 camisas em 4 dias. Quantas camisas 10 costureiras fazem em 6 dias, no mesmo ritmo?`, c: '180', w: ['120', '90', '240'],
-    e: `Direta com costureiras e com dias: x = 60 · (10/5) · (6/4) = 60 · 2 · 1,5 = <b>180</b>.` },
-  { id: 'f-39', t: 'Porcentagem', n: 'Fácil', q: `Quanto é 35% de 200?`, c: '70', w: ['35', '65', '135'],
-    e: `0,35 · 200 = <b>70</b>.` },
-  { id: 'f-40', t: 'Porcentagem', n: 'Médio', q: `Um produto passou de R$ 50,00 para R$ 60,00. De quantos por cento foi o aumento?`, c: '20%', w: ['10%', '16,7%', '25%'],
-    e: `Aumento = 10. Em relação ao preço <b>antigo</b>: 10/50 = 0,20 = <b>20%</b>.` },
-  { id: 'f-41', t: 'Porcentagem', n: 'Fácil', q: `Um celular custa R$ 1 200,00 e tem 10% de desconto à vista. Qual é o preço à vista?`, c: 'R$ 1 080,00', w: ['R$ 1 100,00', 'R$ 1 190,00', 'R$ 120,00'],
-    e: `0,90 · 1 200 = <b>R$ 1 080,00</b>.` },
-  { id: 'f-42', t: 'Proporção', n: 'Estilo ENEM', q: `Uma herança de R$ 9 000,00 será dividida entre 3 irmãos em partes proporcionais às idades 2, 3 e 4 anos. Quanto recebe o mais novo?`, c: 'R$ 2 000,00', w: ['R$ 3 000,00', 'R$ 4 000,00', 'R$ 1 800,00'],
-    e: `2 + 3 + 4 = 9 partes → cada parte = R$ 1 000. O mais novo (2 partes) recebe <b>R$ 2 000,00</b>.` },
-  { id: 'f-43', t: 'Proporção', n: 'Estilo ENEM', q: `Uma receita de bolo para 6 pessoas usa 300 g de farinha. Quantos gramas são necessários para 15 pessoas?`, c: '750 g', w: ['600 g', '900 g', '450 g'],
-    e: `Por pessoa: 300 ÷ 6 = 50 g. Para 15: 15 · 50 = <b>750 g</b>.` },
-  { id: 'f-44', t: 'Proporção', n: 'Estilo ENEM', q: `Uma viagem de 360 km é feita a 90 km/h. Se a velocidade fosse 120 km/h, quanto tempo a menos levaria?`, c: '1 hora', w: ['30 minutos', '2 horas', '1 h 30 min'],
-    e: `A 90 km/h: 360 ÷ 90 = 4 h. A 120 km/h: 360 ÷ 120 = 3 h. Diferença: <b>1 hora</b>.` },
-  { id: 'f-45', t: 'Proporção', n: 'Médio', q: `Um carro gasta 8 L de combustível para rodar 96 km. Com o tanque de 45 L cheio, quantos km ele roda?`, c: '540 km', w: ['360 km', '480 km', '600 km'],
-    e: `Rendimento: 96 ÷ 8 = 12 km/L. Com 45 L: 45 · 12 = <b>540 km</b>.` },
-
-  // ---------- Misturando assuntos ----------
-  { id: 'f-46', t: 'Equações + Proporção', n: 'Médio', q: `A razão entre as idades de Ana e Bia é 3/4, e a soma das idades é 28 anos. Qual é a idade de Bia?`, c: '16 anos', w: ['12 anos', '21 anos', '14 anos'],
-    e: `Ana = 3k e Bia = 4k → 7k = 28 → k = 4. Bia = 4 · 4 = <b>16 anos</b>.` },
-  { id: 'f-47', t: 'Inequações', n: 'Estilo ENEM', q: `Um táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por km. Com R$ 40,00, qual é o maior número de km inteiros que se pode rodar?`, c: '14 km', w: ['16 km', '18 km', '15 km'],
-    e: `5 + 2,5x ≤ 40 → 2,5x ≤ 35 → <b>x ≤ 14</b>.` },
-  { id: 'f-48', t: 'Sistemas', n: 'Estilo ENEM', q: `Numa prova de 20 questões, cada acerto vale +5 pontos e cada erro vale −2. Um aluno respondeu todas e fez 58 pontos. Quantas acertou?`, c: '14', w: ['12', '16', '15'],
-    e: `a + e = 20 e 5a − 2e = 58. Com e = 20 − a: 5a − 40 + 2a = 58 → 7a = 98 → <b>a = 14</b>.` },
-  { id: 'f-49', t: 'Formas circulares + Proporção', n: 'Difícil', q: `Duas engrenagens estão encaixadas: A tem 30 dentes e B tem 10 dentes. Quando A dá 5 voltas, quantas voltas B dá?`, c: '15', w: ['5', '3', '45'],
-    e: `Os dentes que passam são iguais nas duas: 30 · 5 = 150 dentes. B: 150 ÷ 10 = <b>15 voltas</b>. (Inversa: engrenagem menor gira mais.)` },
-  { id: 'f-50', t: 'Formas circulares', n: 'Estilo ENEM', q: `Uma roda-gigante tem 40 m de diâmetro. Quantos metros uma cadeira percorre em 2 voltas completas? (π = 3,14)`, c: '251,2 m', w: ['125,6 m', '502,4 m', '80 m'],
-    e: `Uma volta: C = π · d = 3,14 · 40 = 125,6 m. Duas voltas: <b>251,2 m</b>.` }
+  // ---------------- Difíceis ----------------
+  { id: 'f-19', t: 'Escala', s: 'ENEM 2014', n: 'Difícil',
+    q: `Uma gravura de 8 m × 6 m será reproduzida numa folha de 42 cm × 30 cm, deixando margem de 3 cm em cada lado. Qual é a <b>maior</b> escala possível, mantendo as proporções?`,
+    c: '1 : 25', w: ['1 : 20', '1 : 32', '1 : 4'],
+    e: `Área útil: 36 cm × 24 cm. 800 ÷ 36 ≈ 22,2 e 600 ÷ 24 = 25 → é preciso reduzir 25 vezes: <b>1 : 25</b> (fica 32 × 24 cm). Com 1 : 20 a altura (30 cm) não cabe.` },
+  { id: 'f-20', t: 'Escala', s: 'ENEM 2016', n: 'Difícil',
+    q: `Um guarda-roupa mede 220 cm de altura, 120 cm de largura e 50 cm de profundidade. Foi desenhado na escala 1 : 8 e, depois, o desenho foi reduzido em 20% na impressão. Quais as medidas impressas?`,
+    c: '22 cm, 12 cm e 5 cm', w: ['27,5 cm, 15 cm e 6,25 cm', '35,2 cm, 19,2 cm e 8 cm', '44 cm, 24 cm e 10 cm'],
+    e: `1 : 8 → 27,5; 15; 6,25 cm. Reduzindo 20% (×0,8): <b>22; 12; 5 cm</b>.` },
+  { id: 'f-21', t: 'Escala', s: 'ENEM 2009', n: 'Difícil',
+    q: `Um avião tem 36 m de comprimento e 28,5 m de envergadura. Ele será desenhado na escala 1 : 150 numa folha com 1 cm de margem em cada borda. Qual é o tamanho mínimo da folha?`,
+    c: '21 cm × 26 cm', w: ['19 cm × 24 cm', '20 cm × 25 cm', '192 cm × 242 cm'],
+    e: `3 600 ÷ 150 = 24 cm e 2 850 ÷ 150 = 19 cm. Somando 1 cm de cada lado (2 cm por dimensão): <b>21 × 26 cm</b>.` },
+  { id: 'f-22', t: 'Regra de três', s: 'ENEM 2009', n: 'Difícil',
+    q: `Um carro de corrida pesa 605 kg sem combustível. Ele vai dar 16 voltas num circuito de 7 km, gastando 75 L de gasolina a cada 100 km. A gasolina pesa 750 g por litro. Qual deve ser o peso mínimo do carro ao sair, com combustível para as 16 voltas?`,
+    c: '668 kg', w: ['617 kg', '680 kg', '717 kg'],
+    e: `16 · 7 = 112 km → 112 · 0,75 = 84 L → 84 · 0,75 kg = 63 kg. 605 + 63 = <b>668 kg</b>.` },
+  { id: 'f-23', t: 'Regra de três', s: 'ENEM 2016', n: 'Difícil',
+    q: `Um paciente recebe 5 frascos de 800 mL de soro em 24 h. Nas 4 primeiras horas ele recebe 40% do total; o resto é distribuído igualmente nas horas seguintes. Se 1 mL = 12 gotas, quantas gotas por minuto ele recebe depois das 4 primeiras horas?`,
+    c: '24', w: ['16', '20', '40'],
+    e: `Total: 4 000 mL; 40% = 1 600 mL. Restam 2 400 mL = 28 800 gotas em 20 h = 1 200 min → <b>24 gotas/min</b>.` },
+  { id: 'f-24', t: 'Regra de três', s: 'ENEM 2017 (2ª aplicação)', n: 'Difícil',
+    q: `Quatro máquinas iguais começam a trabalhar às 8 h e produzem 6 000 peças num turno de 6 h. Depois, param 30 min para manutenção. Uma delas quebra, e as outras três continuam até completar 9 000 peças no total. A que horas elas terminam?`,
+    c: '18 h 30 min', w: ['16 h 45 min', '19 h 50 min', '21 h 15 min'],
+    e: `Cada máquina faz 6 000 ÷ (4 · 6) = 250 peças/h. Faltam 3 000 peças; 3 máquinas fazem 750/h → 4 h. Recomeçam às 14 h 30 min → terminam às <b>18 h 30 min</b>.` },
+  { id: 'f-25', t: 'Regra de três', s: 'ENEM PPL 2024', n: 'Difícil',
+    q: `Numa viagem de 560 km, o motorista saiu com o tanque cheio (50 L), fazendo 12 km/L. Ele para num posto a 80 km do destino; nesse trecho final o carro fará 16 km/L. Ele quer chegar com pelo menos 25 L no tanque. Quantos litros, no mínimo, deve abastecer?`,
+    c: '20 L', w: ['5 L', '10 L', '15 L'],
+    e: `Até o posto: 480 km ÷ 12 = 40 L → sobram 10 L. Trecho final: 80 ÷ 16 = 5 L. Precisa ter 25 + 5 = 30 L no posto → abastecer <b>20 L</b>.` },
+  { id: 'f-26', t: 'Regra de três', s: 'ENEM PPL 2019', n: 'Difícil',
+    q: `Um pintor cobra R$ 240 por dia de 8 h; no último dia, até 4 h conta como meio dia. Ele pinta 40 m² a cada 8 h. Uma casa tem 260 m² de parede e o dono tem R$ 4 600. Quantas vezes, no máximo, as paredes podem ser pintadas?`,
+    c: '2', w: ['1', '3', '5'],
+    e: `1 pintura: 260 ÷ 40 = 6,5 dias → R$ 1 560. 2 pinturas: 13 dias → R$ 3 120. 3 pinturas: 19,5 dias → R$ 4 680 &gt; 4 600. Máximo: <b>2</b>.` },
+  { id: 'f-27', t: 'Grandezas proporcionais', s: 'ENEM 2019', n: 'Difícil',
+    q: `Num jogo, o ataque é proporcional à experiência e ao <b>quadrado</b> do nível; a defesa é proporcional ao nível e ao <b>quadrado</b> da experiência. No início (nível 1, experiência 1), ataque = 2 e defesa = 1. O jogador J1 tem nível 4 e experiência 5; J2 tem nível 2 e experiência 6. Qual é a diferença entre o ataque de J1 e a defesa de J2?`,
+    c: '88', w: ['112', '60', '24'],
+    e: `Ataque = 2 · exp · nível² → J1: 2 · 5 · 16 = 160. Defesa = 1 · nível · exp² → J2: 2 · 36 = 72. Diferença: <b>88</b>.` },
+  { id: 'f-28', t: 'Porcentagem', s: 'ENEM 2011', n: 'Difícil',
+    q: `Um investimento perdeu 30% no 1º mês. No 2º mês, recuperou 20% do que tinha perdido. No fim, a pessoa sacou R$ 3 800,00. Quanto tinha investido?`,
+    c: 'R$ 5 000,00', w: ['R$ 4 222,22', 'R$ 4 523,80', 'R$ 13 300,00'],
+    e: `Perda: 0,3P. Recuperou 20% disso: 0,06P. Ficou 0,7P + 0,06P = 0,76P = 3 800 → <b>P = 5 000</b>.` },
+  { id: 'f-29', t: 'Porcentagem', s: 'ENEM 2010', n: 'Difícil',
+    q: `Num estudo, 40% dos pacientes fizeram o tratamento tradicional e os 60% restantes foram divididos igualmente entre dois tratamentos novos, que curaram 35% e 45% dos seus pacientes. Que porcentagem do <b>total</b> de pacientes foi curada pelos tratamentos novos?`,
+    c: '24%', w: ['16%', '48%', '64%'],
+    e: `Cada tratamento novo teve 30% do total. 35% de 30% = 10,5% e 45% de 30% = 13,5%. Soma: <b>24%</b>.` },
+  { id: 'f-30', t: 'Porcentagem', s: 'ENEM 2014', n: 'Difícil',
+    q: `Hoje 36% do esgoto de uma região é tratado, e 8 bilhões de litros por dia ficam sem tratamento. A meta é reduzir o esgoto não tratado para 4 bilhões de litros por dia, sem mudar o total produzido. Qual será a porcentagem tratada?`,
+    c: '68%', w: ['72%', '64%', '54%'],
+    e: `8 bilhões = 64% do total → total = 12,5 bilhões. Tratado: 12,5 − 4 = 8,5 → 8,5 ÷ 12,5 = <b>68%</b>.` },
+  { id: 'f-31', t: 'Porcentagem', s: 'ENEM 2009', n: 'Difícil',
+    q: `Com a mistura de 4% de biodiesel no diesel, foram usados 925 milhões de litros de biodiesel. Se, para a mesma quantidade total de mistura, a porcentagem fosse 3%, quanto biodiesel seria usado?`,
+    c: '693,75 milhões de L', w: ['27,75 milhões de L', '231,25 milhões de L', '888 milhões de L'],
+    e: `Proporção direta: 925 · 3/4 = <b>693,75 milhões de L</b>.` },
+  { id: 'f-32', t: 'Porcentagem', s: 'ENEM 2010', n: 'Difícil',
+    q: `A produção mundial de etanol é de 40 bilhões de litros, com 43% do Brasil e 45% dos EUA. Se a produção mundial ficar igual, a dos EUA cair pela metade, e Brasil + EUA continuarem somando 88% do total, de quanto deve aumentar a produção brasileira?`,
+    c: 'Cerca de 52,3%', w: ['22,5%', '50,0%', '77,5%'],
+    e: `EUA passam para 22,5% → Brasil precisa de 88% − 22,5% = 65,5%. Aumento: 22,5 ÷ 43 ≈ <b>52,3%</b>.` },
+  { id: 'f-33', t: 'Porcentagem', s: 'ENEM 2023', n: 'Difícil',
+    q: `No semestre passado, uma escola usou 6 000 folhas para 1 200 alunos. Agora são 1 150 alunos, no mesmo ritmo por aluno. Pacotes de 100 folhas custam R$ 4,00 e o orçamento é R$ 220,00. Qual desconto seria necessário?`,
+    c: 'Entre 5,0% e 5,5%', w: ['Entre 3,5% e 4,0%', 'Entre 8,0% e 8,5%', 'Entre 11,5% e 12,5%'],
+    e: `5 folhas por aluno → 5 750 folhas → 58 pacotes → R$ 232. Desconto: 12 ÷ 232 ≈ <b>5,17%</b>.` },
+  { id: 'f-34', t: 'Equações', s: 'ENEM 2009', n: 'Difícil',
+    q: `50 pessoas iam dividir igualmente o custo de uma festa, mas com essa cota faltariam R$ 510,00. Entraram mais 5 pessoas e todos os 55 passaram a pagar R$ 7,00 a mais que a cota inicial, cobrindo exatamente o custo. Quanto cada um pagou no final?`,
+    c: 'R$ 32,00', w: ['R$ 14,00', 'R$ 22,00', 'R$ 57,00'],
+    e: `Cota inicial q: total = 50q + 510 = 55(q + 7) → 50q + 510 = 55q + 385 → 5q = 125 → q = 25. Final: <b>R$ 32,00</b>.` },
+  { id: 'f-35', t: 'Equações', s: 'ENEM 2014', n: 'Difícil',
+    q: `Toda semana uma pessoa compra um produto de R$ 10,00 a unidade e leva R$ 6,00 a mais do que precisa. Certa semana o preço subiu 20% e, com o mesmo dinheiro, ela comprou 2 unidades a menos, sem sobrar troco. Quanto ela leva por semana?`,
+    c: 'R$ 156,00', w: ['R$ 166,00', 'R$ 84,00', 'R$ 46,00'],
+    e: `x unidades: dinheiro = 10x + 6 = 12(x − 2) → 10x + 6 = 12x − 24 → x = 15. Dinheiro: <b>R$ 156,00</b>.` },
+  { id: 'f-36', t: 'Inequações', s: 'ENEM 2016', n: 'Difícil',
+    q: `A lei exige que empresas com mais de 1 000 funcionários tenham 5% de pessoas reabilitadas ou com deficiência. Uma empresa tem 1 200 funcionários, sendo 10 nessa condição. Quantas pessoas nessa condição, no mínimo, ela precisa contratar (sem demitir ninguém)?`,
+    c: '53', w: ['74', '70', '60'],
+    e: `10 + x ≥ 0,05 · (1 200 + x) → 10 + x ≥ 60 + 0,05x → 0,95x ≥ 50 → x ≥ 52,6 → <b>53</b>.` },
+  { id: 'f-37', t: 'Inequações', s: 'CEFET', n: 'Difícil',
+    q: `Sendo x um número inteiro diferente de zero tal que <b>4x &lt; 2x + 1 ≤ 3x + 2</b>, qual é o valor de x²?`,
+    c: '1', w: ['0', '4', '9'],
+    e: `4x &lt; 2x + 1 → x &lt; 0,5. 2x + 1 ≤ 3x + 2 → x ≥ −1. Inteiro não nulo entre −1 e 0,5: x = −1 → <b>x² = 1</b>.` },
+  { id: 'f-38', t: 'Sistemas', s: 'Colégio Militar (RJ) 2014', n: 'Difícil',
+    q: `Um trem viaja entre duas cidades a velocidade constante. Se andasse 16 km/h mais rápido, chegaria 2,5 h antes; se andasse 5 km/h mais devagar, chegaria 1 h depois. Qual é a distância entre as cidades?`,
+    c: '1 200 km', w: ['1 000 km', '800 km', '600 km'],
+    e: `d = v·t. (v + 16)(t − 2,5) = vt → 16t − 2,5v = 40. (v − 5)(t + 1) = vt → v = 5t + 5. Substituindo: 16t − 12,5t − 12,5 = 40 → t = 15 h, v = 80 km/h → <b>1 200 km</b>.` },
+  { id: 'f-39', t: 'Sistemas', s: 'Colégio Pedro II 2014', n: 'Difícil',
+    q: `Uma caixa tem B bolas brancas e P pretas. Tirando 15 brancas, sobra 1 branca para cada 2 pretas. Depois, tirando 10 pretas, ficam 4 brancas para cada 3 pretas. Qual sistema determina B e P?`,
+    c: '2B − P = 30 e 3B − 4P = 5', w: ['B + P = 30 e B − P = 5', '2B + P = 30 e 3B − 4P = 5', '2B + P = −30 e −3B − 4P = −5'],
+    e: `(B − 15)/P = 1/2 → 2B − 30 = P → 2B − P = 30. (B − 15)/(P − 10) = 4/3 → 3B − 45 = 4P − 40 → <b>3B − 4P = 5</b>.` },
+  { id: 'f-40', t: 'Equação do 2º grau', s: 'Coltec-UFMG 2017', n: 'Difícil',
+    q: `Laura copiou a equação 4x² + ax + 9 = 0, mas o número a se apagou. Ela sabe que a equação tem <b>uma única</b> solução e que ela é <b>positiva</b>. Qual é o valor de a?`,
+    c: '−12', w: ['12', '−13', '13'],
+    e: `Solução única → Δ = 0 → a² − 144 = 0 → a = ±12. A raiz é x = −a/8; para ser positiva, a precisa ser negativo: <b>a = −12</b> (raiz 1,5).` },
+  { id: 'f-41', t: 'Equação do 2º grau', s: 'CEFET 2014', n: 'Difícil',
+    q: `Para qual valor de a a equação (x − 2)(2ax − 3) + (x − 2)(−ax + 1) = 0 tem duas raízes iguais?`,
+    c: '1', w: ['−1', '0', '2'],
+    e: `Colocando (x − 2) em evidência: (x − 2)(2ax − 3 − ax + 1) = (x − 2)(ax − 2) = 0. Raízes: 2 e 2/a. Iguais se 2/a = 2 → <b>a = 1</b>.` },
+  { id: 'f-42', t: 'Equação do 2º grau', s: 'UFPI', n: 'Difícil',
+    q: `Um criador colocou (n + 2) pássaros em cada um de n viveiros e sobrou 1 pássaro. Para qualquer n natural, o total de pássaros é sempre:`,
+    c: 'Um quadrado perfeito', w: ['Um número par', 'Um número primo', 'Divisível por 3'],
+    e: `Total = n(n + 2) + 1 = n² + 2n + 1 = <b>(n + 1)²</b>, um quadrado perfeito.` },
+  { id: 'f-43', t: 'Equação do 2º grau', s: 'UEL', n: 'Difícil',
+    q: `Um número racional não inteiro somado com o dobro do seu inverso dá 33/4. Esse número está entre:`,
+    c: '0 e 3/10', w: ['1 e 5', '1/2 e 1', '3/10 e 1/2'],
+    e: `x + 2/x = 33/4 → 4x² − 33x + 8 = 0. Δ = 1 089 − 128 = 961 → x = (33 ± 31)/8 → 8 ou 1/4. Não inteiro: 1/4 = 0,25 → entre <b>0 e 0,3</b>.` },
+  { id: 'f-44', t: 'Formas circulares', s: 'ENEM 2015', n: 'Difícil',
+    q: `Uma piscina será formada por 3 setores circulares de 60°, todos de raio R (número inteiro, em metros). Sua área deve ser menor que a da piscina retangular atual, de 50 m × 24 m. Qual é o maior R possível? (π = 3)`,
+    c: '28', w: ['16', '29', '31'],
+    e: `3 setores de 60° = 180° = meio círculo: (1/2) · 3 · R² &lt; 1 200 → R² &lt; 800. 28² = 784 ✓ e 29² = 841 ✗ → <b>28</b>.` },
+  { id: 'f-45', t: 'Formas circulares', s: 'ENEM PPL 2022', n: 'Difícil',
+    q: `Um cortador de grama está preso a uma tomada por um cabo de 5 m e corta uma faixa de 1 m além do cabo, ou seja, alcança um círculo de raio 6 m. Que extensão, aproximadamente, deve ser acrescentada ao cabo para a área cortada <b>dobrar</b>?`,
+    c: '2,5 m', w: ['3,0 m', '6,0 m', '8,5 m'],
+    e: `Área atual: π · 36. Dobro: π · 72 → R² = 72 → R ≈ 8,5 m. Cabo necessário: 8,5 − 1 = 7,5 m → extensão de <b>2,5 m</b>. (Dobrar o raio quadruplicaria a área!)` },
+  { id: 'f-46', t: 'Formas circulares', s: 'ENEM 2016', n: 'Difícil',
+    q: `Um canteiro circular tem um círculo central de raio r, rodeado por um anel até o raio R (mesmo centro). A área do anel deve ser igual à área do círculo central. Qual a relação entre R e r?`,
+    c: 'R = r√2', w: ['R = 2r', 'R = 3r/2', 'R = r² + 2r'],
+    e: `πR² − πr² = πr² → R² = 2r² → <b>R = r√2</b>.` },
+  { id: 'f-47', t: 'Formas circulares', s: 'OBMEP – Banco de Questões 2010', n: 'Difícil',
+    q: `Três círculos têm o mesmo centro. O menor tem raio 5 cm e o maior, 13 cm. A área do círculo menor é igual à área do anel entre o círculo intermediário e o maior. Qual é o raio do círculo intermediário?`,
+    c: '12 cm', w: ['8 cm', '9 cm', '10 cm'],
+    e: `π · 5² = π · 13² − π · m² → 25 = 169 − m² → m² = 144 → <b>m = 12 cm</b>.` },
+  { id: 'f-48', t: 'Formas circulares + Escala', s: 'ENEM PPL 2020', n: 'Difícil',
+    q: `Uma logomarca cabe exatamente num círculo de raio 6 cm. Ela será pintada numa parede quadrada, ampliada 25 vezes (escala 25 : 1). Qual é a área mínima da parede?`,
+    c: '9,00 m²', w: ['2,25 m²', '7,06 m²', '36,00 m²'],
+    e: `Raio ampliado: 6 · 25 = 150 cm = 1,5 m → diâmetro 3 m. O quadrado que contém o círculo tem lado 3 m → <b>9 m²</b>.` },
+  { id: 'f-49', t: 'Formas circulares', s: 'ENEM PPL 2022', n: 'Difícil',
+    q: `Um logotipo tem um quadrado com um círculo menor dentro dele (tocando os 4 lados) e um círculo maior por fora (passando pelos 4 vértices). Qual é a razão entre a área do círculo maior e a do menor?`,
+    c: '2', w: ['√2', '8', '16'],
+    e: `Lado L: raio menor = L/2; raio maior = metade da diagonal = L√2/2. Razão das áreas = (L√2/2)² ÷ (L/2)² = (2L²/4) ÷ (L²/4) = <b>2</b>.` },
+  { id: 'f-50', t: 'Formas circulares + Proporção', s: 'ENEM 2019', n: 'Difícil',
+    q: `Numa bicicleta, cada volta do pedal puxa um mesmo comprimento de corrente, que gira a catraca traseira (presa à roda). A catraca atual tem 7 cm de diâmetro. O ciclista quer outra catraca para avançar 50% a mais por pedalada. Qual o diâmetro mais próximo?`,
+    c: '4,7 cm', w: ['10,5 cm', '3,5 cm', '5,3 cm'],
+    e: `Mesmo comprimento de corrente → catraca menor dá mais voltas: voltas e diâmetro são <b>inversamente proporcionais</b>. Para 1,5 vez mais voltas: 7 ÷ 1,5 ≈ <b>4,7 cm</b>.` }
 ];
 
 </script>
@@ -1259,6 +1550,7 @@ window.FINAL_QUESTIONS = [
   const solvedCount = list => list.filter(q => state.solved[q.id]).length;
   const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   const LETTERS = 'ABCDE';
+  const srcBadge = q => (q.s ? `<span class="src" title="Questão de prova real, enunciado adaptado">📋 ${q.s}</span>` : '');
 
   /* ================= Mensagens ================= */
   const PRAISE = [
@@ -1401,6 +1693,7 @@ window.FINAL_QUESTIONS = [
           <span class="qnum">${number ? `Questão ${number}` : 'Questão'}</span>
           ${q.t ? `<span class="tag">${q.t}</span>` : ''}
           <span class="lvl lvl-${slug(q.n)}">${q.n}</span>
+          ${srcBadge(q)}
           ${state.solved[q.id] ? '<span class="solved-tag" title="Você já resolveu esta">✔ resolvida</span>' : ''}
         </div>
         <div class="qtext">${q.q}</div>
@@ -1515,7 +1808,7 @@ window.FINAL_QUESTIONS = [
           <p>Provas com cronômetro e nota no final. Treine como se fosse prova de verdade.</p></a>
         <a class="tile" href="#/desafio" style="--c:#E0457B">
           <span class="tile-icon" aria-hidden="true">🔥</span><h3>Desafio Final — 50 questões</h3>
-          <p>Assuntos misturados, do básico ao estilo ENEM. ${solvedCount(FINAL)}/50 resolvidas.</p></a>
+          <p>50 questões reais do ENEM, vestibulares, colégios militares e OBMEP. ${solvedCount(FINAL)}/50 resolvidas.</p></a>
       </div>`;
 
     const form = $('#nameForm');
@@ -1551,7 +1844,7 @@ window.FINAL_QUESTIONS = [
         <h2 class="section-title">Aulas</h2>
         <ol class="lesson-list">
           ${ch.lessons.map((L, i) => {
-            const ids = L.sections.flatMap(s => s.quiz || []);
+            const ids = L.sections.flatMap(s => [...(s.quiz || []), ...(s.prova || [])]);
             const ok = ids.length && ids.every(qid => state.solved[qid]);
             const seen = state.lessons[`${ch.id}-${i}`];
             return `<li><a class="lesson-row ${ok ? 'done' : ''}" href="#/aula/${ch.id}/${i}">
@@ -1599,6 +1892,14 @@ window.FINAL_QUESTIONS = [
         qb.innerHTML = `<div class="step-label practice">✏️ Agora é sua vez! <small>${s.quiz.length} exercício(s)</small></div>`;
         s.quiz.forEach(qid => { if (QMAP[qid]) qb.appendChild(questionCard(QMAP[qid], { number: ++qn })); });
         body.appendChild(qb);
+      }
+      if (s.prova && s.prova.length) {
+        const pb = document.createElement('div');
+        pb.className = 'quiz-block prova-block';
+        pb.innerHTML = `<div class="step-label exam">🎯 Questões de prova de verdade <small>${s.prova.length} questão(ões) · nível mais alto</small></div>
+          <p class="prova-note">Estas caíram no ENEM, em vestibulares ou em provas de colégios militares (enunciado adaptado, mesmos números e gabarito oficial). Leia com calma: o desafio está em <b>interpretar</b> o problema.</p>`;
+        s.prova.forEach(qid => { if (QMAP[qid]) pb.appendChild(questionCard(QMAP[qid], { number: ++qn })); });
+        body.appendChild(pb);
       }
     });
     state.lessons[`${id}-${i}`] = 1;
@@ -1715,7 +2016,7 @@ window.FINAL_QUESTIONS = [
   function desafio() {
     practiceView({
       title: '🔥 Desafio Final — 50 questões',
-      subtitle: 'Assuntos misturados dos três capítulos, do básico ao estilo ENEM. Use os números para pular entre as questões.',
+      subtitle: '50 questões que caíram em provas de verdade (ENEM, vestibulares, colégios militares e OBMEP), das médias para as mais difíceis. Enunciados adaptados, com os mesmos números e o gabarito oficial.',
       questions: FINAL,
       color: '#E0457B',
       back: '#/'
@@ -1733,7 +2034,7 @@ window.FINAL_QUESTIONS = [
     app.innerHTML = `
       <section class="page">
         <header class="page-head"><span class="eyebrow">Provas</span><h1>📝 Simulados</h1>
-          <p>Funciona como uma prova de verdade: você responde tudo e só vê a correção no final. Tire <b>70% ou mais</b> para ser aprovado! As questões são sorteadas, então cada simulado é diferente.</p></header>
+          <p>Funciona como uma prova de verdade: você responde tudo e só vê a correção no final. Tire <b>70% ou mais</b> para ser aprovado! As questões são sorteadas (metade delas difíceis ou de provas reais), então cada simulado é diferente.</p></header>
         <div class="grid tiles">
           ${SIM_CONFIG().map(s => `
             <a class="tile" href="#/simulado/${s.key}" style="--c:${s.color}">
@@ -1757,12 +2058,26 @@ window.FINAL_QUESTIONS = [
       </section>`;
   }
 
+  // Simulado equilibrado: ~20% fáceis, ~30% médias, ~50% difíceis/ENEM (questões de prova têm prioridade)
+  function pickByLevel(pool, n) {
+    const hardLv = q => q.n === 'Difícil' || q.n === 'Estilo ENEM';
+    const easy = shuffle(pool.filter(q => q.n === 'Fácil'));
+    const mid = shuffle(pool.filter(q => q.n === 'Médio'));
+    const hard = shuffle(pool.filter(hardLv));
+    const realFirst = list => [...list.filter(q => q.s), ...list.filter(q => !q.s)];
+    const ne = Math.round(n * 0.2), nm = Math.round(n * 0.3), nh = n - ne - nm;
+    let out = [...easy.slice(0, ne), ...realFirst(mid).slice(0, nm), ...realFirst(hard).slice(0, nh)];
+    if (out.length < n) out = out.concat(shuffle(pool.filter(q => !out.includes(q))).slice(0, n - out.length));
+    const order = { 'Fácil': 0, 'Médio': 1, 'Difícil': 2, 'Estilo ENEM': 2 };
+    return out.sort((a, b) => order[a.n] - order[b.n]);
+  }
+
   function simuladoRun(key) {
     const cfg = SIM_CONFIG().find(s => s.key === key);
     if (!cfg) return notFound();
     const ch = chapterById(key);
     const pool = ch ? ch.questions : [...ALL_CHAPTER_QS, ...FINAL];
-    const items = shuffle(pool).slice(0, cfg.n).map(q => ({ q, opts: shuffle([q.c, ...q.w]), ans: null }));
+    const items = pickByLevel(pool, cfg.n).map(q => ({ q, opts: shuffle([q.c, ...q.w]), ans: null }));
     let secs = 0;
 
     app.innerHTML = `
@@ -1784,7 +2099,7 @@ window.FINAL_QUESTIONS = [
       const card = document.createElement('article');
       card.className = 'qcard sim-q';
       card.innerHTML = `
-        <div class="qhead"><span class="qnum">Questão ${i + 1}</span>${it.q.t ? `<span class="tag">${it.q.t}</span>` : ''}<span class="lvl lvl-${slug(it.q.n)}">${it.q.n}</span></div>
+        <div class="qhead"><span class="qnum">Questão ${i + 1}</span>${it.q.t ? `<span class="tag">${it.q.t}</span>` : ''}<span class="lvl lvl-${slug(it.q.n)}">${it.q.n}</span>${srcBadge(it.q)}</div>
         <div class="qtext">${it.q.q}</div>
         <div class="options" role="group" aria-label="Alternativas da questão ${i + 1}">
           ${it.opts.map((o, j) => `<button type="button" class="opt" aria-pressed="false" data-j="${j}"><span class="letter">${LETTERS[j]}</span><span class="otext">${o}</span></button>`).join('')}
@@ -1850,7 +2165,7 @@ window.FINAL_QUESTIONS = [
           ${items.map((x, i) => {
             const ok = x.ans === x.q.c;
             return `<details class="rev ${ok ? 'ok' : 'bad'}" ${ok ? '' : 'open'}>
-              <summary><span class="rev-icon" aria-hidden="true">${ok ? '✔' : '✘'}</span> Questão ${i + 1} <span class="sr-only">${ok ? 'certa' : 'errada'}</span></summary>
+              <summary><span class="rev-icon" aria-hidden="true">${ok ? '✔' : '✘'}</span> Questão ${i + 1} ${x.q.s ? `<small class="muted">· ${x.q.s}</small>` : ''} <span class="sr-only">${ok ? 'certa' : 'errada'}</span></summary>
               <div class="qtext">${x.q.q}</div>
               <p><b>Sua resposta:</b> ${x.ans === null ? '<i>em branco</i>' : x.ans}</p>
               ${ok ? '' : `<p><b>Resposta certa:</b> ${x.q.c}</p>`}
