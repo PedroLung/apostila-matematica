@@ -10,7 +10,413 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+/* ===================== MateQuest — estilos ===================== */
+:root {
+  --bg: #F4F5FB;
+  --surface: #FFFFFF;
+  --text: #1E2235;
+  --muted: #5E6682;
+  --line: #E3E6F1;
+  --primary: #5B4BDB;
+  --primary-dark: #4535C2;
+  --ok: #15803D;
+  --ok-soft: #E8F8EE;
+  --ok-line: #86E0A6;
+  --bad: #D4194B;
+  --bad-soft: #FDEEF2;
+  --bad-line: #F6A9BD;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(30, 34, 53, .06), 0 8px 24px rgba(30, 34, 53, .06);
+  --shadow-lg: 0 2px 4px rgba(30, 34, 53, .06), 0 18px 40px rgba(30, 34, 53, .12);
+  --c: var(--primary);
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Fredoka', 'Nunito', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(91, 75, 219, .10), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(14, 159, 158, .08), transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 .5em; font-weight: 600; }
+h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+a { color: var(--primary); }
+img, svg { max-width: 100%; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; border-radius: 6px; }
+#app:focus, #app:focus-visible { outline: none; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+/* ---------- Topo ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-head); font-size: 1.35rem; }
+.brand b { color: var(--primary); font-weight: 700; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #6D5DF0, #4535C2); color: #fff; font-size: 1.3rem; font-weight: 700;
+  box-shadow: 0 6px 16px rgba(91, 75, 219, .35);
+}
+.nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.nav a {
+  text-decoration: none; color: var(--muted); font-weight: 700; font-size: .95rem;
+  padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s;
+}
+.nav a:hover { background: #EEF0FA; color: var(--text); }
+.nav a[aria-current="page"] { background: var(--primary); color: #fff; }
+.xp-pill {
+  font-weight: 800; font-size: .9rem; padding: 7px 14px; border-radius: 999px;
+  background: #FFF7D6; color: #8A6100; border: 1px solid #F6E08A; white-space: nowrap;
+}
+.xp-pill .sep { opacity: .5; margin: 0 2px; }
+.xp-pill.bump { animation: bump .5s ease; }
+@keyframes bump { 40% { transform: scale(1.15); } }
+
+/* ---------- Estrutura ---------- */
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; outline: none; }
+.page { max-width: 860px; margin: 0 auto; }
+.footer { text-align: center; padding: 26px 20px 34px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); background: #fff; }
+.footer p { margin: 0 0 4px; }
+.section-title { margin: 38px 0 16px; }
+.eyebrow { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 6px; }
+.crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 14px; }
+.crumbs a { color: var(--muted); text-decoration: none; font-weight: 700; }
+.crumbs a:hover { color: var(--c); }
+.crumbs span { margin: 0 4px; opacity: .6; }
+.back { display: inline-block; text-decoration: none; font-weight: 800; color: var(--muted); margin-bottom: 14px; }
+.back:hover { color: var(--c); }
+.page-head { margin-bottom: 22px; }
+.page-head p { color: var(--muted); max-width: 680px; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 800; font-size: .98rem; text-decoration: none; cursor: pointer;
+  padding: 11px 20px; border-radius: 999px; border: 2px solid transparent;
+  transition: transform .12s, box-shadow .15s, background .15s;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn-primary { background: var(--c); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 35%, transparent); }
+.btn-primary:hover { filter: brightness(1.06); box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 45%, transparent); }
+.btn-ghost { background: #fff; color: var(--text); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--c); color: var(--c); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+  background: linear-gradient(135deg, #5B4BDB 0%, #7B5CF0 55%, #0E9F9E 130%);
+  color: #fff; border-radius: 26px; padding: 36px; box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: 'x² + π = %'; position: absolute; right: -10px; bottom: -28px;
+  font-family: var(--font-head); font-size: 6rem; opacity: .08; white-space: nowrap; pointer-events: none;
+}
+.hero .eyebrow { color: #FDE68A; }
+.hero p { opacity: .92; font-size: 1.05rem; }
+.name-form label { display: block; font-weight: 800; margin-bottom: 8px; }
+.name-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.name-form input {
+  flex: 1; min-width: 180px; font: inherit; padding: 11px 16px; border-radius: 999px; border: 0;
+  color: var(--text); box-shadow: inset 0 0 0 2px rgba(255,255,255,.4);
+}
+.hero .btn-primary { --c: #FACC15; color: #3B2E00; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; position: relative; z-index: 1; }
+.stat { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 16px 10px; text-align: center; }
+.stat b { display: block; font-family: var(--font-head); font-size: 1.9rem; line-height: 1.1; }
+.stat b small { font-size: .9rem; opacity: .8; }
+.stat span { font-size: .8rem; font-weight: 700; opacity: .9; }
+
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.how div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: .92rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.how .how-ic { font-size: 1.4rem; flex-shrink: 0; }
+.how b { color: var(--text); }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; gap: 18px; }
+.grid.chapters, .grid.tiles { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.grid.tiles.two { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 26px; }
+.chapter-card, .tile {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+  background: var(--surface); border-radius: var(--radius); padding: 22px;
+  border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.chapter-card::before, .tile::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
+.chapter-card:hover, .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--c) 40%, var(--line)); }
+.chapter-card p, .tile p { color: var(--muted); font-size: .95rem; flex: 1; }
+.cc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cc-icon {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem;
+  background: color-mix(in srgb, var(--c) 14%, white);
+}
+.cc-icon.big { width: 74px; height: 74px; font-size: 2.3rem; border-radius: 20px; flex-shrink: 0; background: rgba(255,255,255,.2); }
+.cc-num { font-weight: 800; font-size: .8rem; color: var(--c); text-transform: uppercase; letter-spacing: .06em; }
+.cc-meta { font-size: .86rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.cc-pct { font-size: .8rem; font-weight: 800; color: var(--c); margin-top: 6px; }
+.tile-icon { font-size: 2rem; margin-bottom: 8px; }
+.tile-cta { font-weight: 800; color: var(--c); }
+
+.progress { height: 10px; border-radius: 999px; background: #ECEEF6; overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--c); border-radius: inherit; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.progress.big { height: 14px; flex: 1; }
+.progress.light { background: rgba(255,255,255,.25); margin: 12px 0 6px; max-width: 360px; }
+.progress.light span { background: #fff; }
+
+/* ---------- Capítulo ---------- */
+.chapter-hero {
+  display: flex; gap: 22px; align-items: center; color: #fff; border-radius: 24px; padding: 30px;
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #1E2235));
+  box-shadow: var(--shadow-lg);
+}
+.chapter-hero .eyebrow { color: rgba(255,255,255,.85); }
+.chapter-hero p { opacity: .9; margin-bottom: 0; }
+.lesson-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lesson-row {
+  display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.lesson-row:hover { border-color: var(--c); transform: translateX(4px); box-shadow: var(--shadow); }
+.ln {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 12%, white);
+}
+.lesson-row.done .ln { background: var(--ok); color: #fff; }
+.lr-text { flex: 1; display: flex; flex-direction: column; }
+.lr-text small { color: var(--muted); font-weight: 600; }
+.arrow { color: var(--c); font-weight: 800; font-size: 1.2rem; }
+
+/* ---------- Aula ---------- */
+.explain, .quiz-block { margin-bottom: 22px; }
+.explain {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 28px; box-shadow: var(--shadow);
+}
+.step-label {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: .82rem; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--c); background: color-mix(in srgb, var(--c) 10%, white);
+  padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+.step-label.practice { background: #FFF4D6; color: #8A5A00; }
+.step-label small { text-transform: none; letter-spacing: 0; font-weight: 700; opacity: .8; }
+.prose h2 { font-size: 1.4rem; margin-top: .4em; }
+.prose h3 { font-size: 1.12rem; margin-top: 1.4em; color: var(--c); }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1em; }
+.prose li { margin-bottom: .35em; }
+.formula {
+  font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; text-align: center;
+  background: color-mix(in srgb, var(--c) 8%, white); border: 2px dashed color-mix(in srgb, var(--c) 35%, white);
+  color: color-mix(in srgb, var(--c) 75%, #1E2235); border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px;
+  overflow-x: auto;
+}
+.formula small { font-family: var(--font); font-size: .85rem; color: var(--muted); font-weight: 600; }
+.box { border-radius: 14px; padding: 14px 18px; margin: 16px 0; border-left: 5px solid; }
+.box p:last-child, .box ol:last-child, .box ul:last-child { margin-bottom: 0; }
+.box-title { font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.box-ex { background: #F2F0FF; border-color: #6D5DF0; }
+.box-ex .box-title { color: #4535C2; }
+.box-ex .box-title::before { content: '🧩 '; }
+.box-tip { background: #E9F9F2; border-color: #16A34A; }
+.box-tip .box-title { color: #15803D; }
+.box-tip .box-title::before { content: '💡 '; }
+.box-warn { background: #FFF5E6; border-color: #F59E0B; }
+.box-warn .box-title { color: #B45309; }
+.box-warn .box-title::before { content: '⚠️ '; }
+.steps li::marker { color: var(--c); font-weight: 800; }
+.tbl { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: .95rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.tbl th, .tbl td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.tbl th { background: color-mix(in srgb, var(--c) 9%, white); font-weight: 800; }
+.tbl tr:last-child td { border-bottom: 0; }
+.table-wrap { overflow-x: auto; }
+.fig { margin: 18px auto; max-width: 320px; text-align: center; }
+.fig figcaption { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+
+/* ---------- Questão ---------- */
+.qcard {
+  background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow);
+  transition: border-color .25s, background .25s;
+}
+.qcard.is-correct { border-color: var(--ok-line); background: linear-gradient(180deg, #fff, var(--ok-soft)); }
+.qcard.is-wrong { border-color: var(--bad-line); }
+.qhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.qnum { font-family: var(--font-head); font-weight: 700; color: var(--c); }
+.lvl, .tag, .solved-tag { font-size: .74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.tag { background: #EEF0FA; color: var(--muted); }
+.lvl-facil { background: #E3F9EA; color: #15803D; }
+.lvl-medio { background: #FFF3D6; color: #A16207; }
+.lvl-dificil { background: #FFE4EA; color: #BE123C; }
+.lvl-estilo-enem { background: #E6E9FF; color: #3730A3; }
+.solved-tag { background: var(--ok); color: #fff; margin-left: auto; }
+.qtext { font-size: 1.08rem; margin-bottom: 14px; }
+.retry-note { font-size: .88rem; font-weight: 700; color: #8A5A00; background: #FFF4D6; display: inline-block; padding: 4px 12px; border-radius: 999px; }
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  font: inherit; color: var(--text); background: #FAFBFF; border: 2px solid var(--line);
+  border-radius: 14px; padding: 12px 14px; transition: border-color .15s, background .15s, transform .12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--c); background: color-mix(in srgb, var(--c) 6%, white); transform: translateX(3px); }
+.opt:disabled { cursor: default; }
+.letter {
+  width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center;
+  font-weight: 800; font-size: .9rem; background: #fff; border: 2px solid var(--line); color: var(--muted);
+}
+.opt.correct { border-color: var(--ok); background: var(--ok-soft); animation: pop .45s ease; }
+.opt.correct .letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt.selected { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, white); }
+.opt.selected .letter { background: var(--c); border-color: var(--c); color: #fff; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.shake { animation: shake .45s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+.fb { margin-top: 16px; border-radius: 14px; padding: 16px 18px; animation: slideIn .35s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fb-ok { background: var(--ok-soft); border: 1px solid var(--ok-line); }
+.fb-bad { background: var(--bad-soft); border: 1px solid var(--bad-line); }
+.fb-title { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+.fb-ok .fb-title { color: var(--ok); }
+.fb-bad .fb-title { color: var(--bad); }
+.fb-hint { font-weight: 700; font-size: .92rem; margin: 10px 0 12px; color: var(--muted); }
+.exp { font-size: .98rem; }
+.xp-gain {
+  display: inline-block; font-weight: 800; color: #8A6100; background: #FFF7D6; border: 1px solid #F6E08A;
+  border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; animation: float-up 1s ease;
+}
+@keyframes float-up { from { opacity: 0; transform: translateY(10px) scale(.8); } to { opacity: 1; transform: none; } }
+.pop-emoji {
+  position: fixed; z-index: 200; font-size: 2.6rem; pointer-events: none; transform: translate(-50%, 0);
+  animation: emoji-up 1.2s ease-out forwards;
+}
+@keyframes emoji-up { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.5); } 25% { opacity: 1; transform: translate(-50%, -20px) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -90px) scale(1); } }
+
+/* ---------- Sessão de treino ---------- */
+.session-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.pcount { font-weight: 800; color: var(--muted); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.chip {
+  width: 38px; height: 38px; border-radius: 10px; font: inherit; font-weight: 800; font-size: .88rem; cursor: pointer;
+  background: #fff; color: var(--muted); border: 2px solid var(--line); transition: all .15s;
+}
+.chip:hover { border-color: var(--c); color: var(--c); }
+.chip.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.chip.current { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent); border-color: var(--c); }
+.session-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+
+/* ---------- Simulado ---------- */
+.sim-bar {
+  position: sticky; top: 70px; z-index: 10; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 8px 8px 22px; margin-bottom: 18px; box-shadow: var(--shadow); font-weight: 700;
+}
+.sim-bar .btn { margin-left: auto; }
+.sim-q.answered { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+
+/* ---------- Resultados ---------- */
+.result-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 34px 26px;
+  text-align: center; box-shadow: var(--shadow-lg); margin-bottom: 10px;
+}
+.result-card p { color: var(--muted); max-width: 520px; margin-left: auto; margin-right: auto; }
+.result-line { font-size: 1.1rem; color: var(--text) !important; }
+.trophy { font-size: 3.6rem; line-height: 1; margin-bottom: 8px; animation: trophy 1.2s ease; }
+@keyframes trophy { 0% { transform: scale(0) rotate(-30deg); } 60% { transform: scale(1.2) rotate(8deg); } 100% { transform: none; } }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.score-ring {
+  --p: 0; width: 140px; height: 140px; margin: 6px auto 16px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--ring) calc(var(--p) * 1%), #ECEEF6 0);
+}
+.score-ring.ok { --ring: #16A34A; }
+.score-ring.bad { --ring: #F59E0B; }
+.score-ring span {
+  width: 110px; height: 110px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+  font-family: var(--font-head); font-size: 2rem; font-weight: 700;
+}
+.review { display: grid; gap: 10px; }
+.rev { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 18px; }
+.rev.ok { border-color: var(--ok-line); }
+.rev.bad { border-color: var(--bad-line); }
+.rev summary { cursor: pointer; font-weight: 800; }
+.rev-icon { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: .8rem; margin-right: 6px; }
+.rev.ok .rev-icon { background: var(--ok); }
+.rev.bad .rev-icon { background: var(--bad); }
+.rev .qtext { margin-top: 10px; }
+.rev .exp { background: #F7F8FC; border-radius: 10px; padding: 10px 14px; }
+.grade { font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+.grade.ok { background: var(--ok-soft); color: var(--ok); }
+.grade.bad { background: #FFF3D6; color: #A16207; }
+
+/* ---------- Toast e confete ---------- */
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); z-index: 160;
+  background: var(--text); color: #fff; font-weight: 800; padding: 12px 22px; border-radius: 999px;
+  box-shadow: var(--shadow-lg); transition: transform .35s cubic-bezier(.2,.9,.3,1.3), opacity .25s, visibility .25s; max-width: 92vw; text-align: center;
+  opacity: 0; visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding: 26px; }
+  .how { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  main { padding: 18px 14px 50px; }
+  .topbar-inner { padding: 8px 14px; gap: 8px; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; flex-wrap: nowrap; }
+  .nav a { padding: 6px 10px; font-size: .86rem; white-space: nowrap; }
+  .xp-pill { margin-left: auto; font-size: .8rem; }
+  .explain { padding: 20px 18px; }
+  .qcard { padding: 18px 16px; }
+  .chapter-hero { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .hero-stats .stat b { font-size: 1.5rem; }
+  .sim-bar { top: 104px; border-radius: 16px; padding: 10px 14px; gap: 12px; }
+  .sim-bar .btn { margin-left: 0; width: 100%; }
+  .formula { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
 </head>
 <body>
   <a class="skip" href="#app">Pular para o conteúdo</a>
@@ -40,11 +446,1470 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* Capítulo 10 — Equações e Inequações
+ * Formato das questões:
+ *  id: identificador único | n: nível | q: enunciado (aceita HTML)
+ *  c: alternativa correta  | w: alternativas erradas | e: explicação (aceita HTML)
+ * As alternativas são embaralhadas automaticamente na tela.
+ */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+  id: 'cap10',
+  num: 10,
+  title: 'Equações e Inequações',
+  icon: '⚖️',
+  color: '#5B4BDB',
+  description: 'Equações do 1º grau, problemas, inequações, sistemas (substituição e adição) e equações do 2º grau.',
 
-  <script src="js/data/cap10.js" defer></script>
-  <script src="js/data/cap11.js" defer></script>
-  <script src="js/data/cap12.js" defer></script>
-  <script src="js/data/final.js" defer></script>
-  <script src="js/app.js" defer></script>
+  lessons: [
+    {
+      title: 'Equação do 1º grau',
+      sections: [
+        {
+          html: `
+<h2>O que é uma equação?</h2>
+<p>Uma <b>equação</b> é uma igualdade (tem o sinal <b>=</b>) em que existe um valor desconhecido. Esse valor se chama <b>incógnita</b> e costuma ser representado por uma letra, quase sempre <b>x</b>.</p>
+<p>Pense numa <b>balança de dois pratos equilibrada</b>: o lado esquerdo "pesa" o mesmo que o lado direito. Se você colocar ou tirar a <b>mesma coisa dos dois lados</b>, ela continua equilibrada. Resolver uma equação é descobrir o valor de x que mantém a balança equilibrada.</p>
+<div class="formula">x + 3 = 10 &nbsp;→&nbsp; x = 7 <small>(porque 7 + 3 = 10)</small></div>
+<h3>Equação do 1º grau</h3>
+<p>É a equação em que o x aparece com expoente 1 (não tem x², x³...). Ela pode ser escrita no formato <b>ax + b = c</b>, com a ≠ 0.</p>
+<h3>Como resolver: operações inversas</h3>
+<p>Nosso objetivo é <b>deixar o x sozinho</b> de um lado. Para "tirar" um número de perto do x, fazemos a operação inversa nos dois lados:</p>
+<table class="tbl"><thead><tr><th>Se o número está...</th><th>...ele passa para o outro lado</th></tr></thead>
+<tbody><tr><td>somando (+)</td><td>subtraindo (−)</td></tr><tr><td>subtraindo (−)</td><td>somando (+)</td></tr><tr><td>multiplicando (×)</td><td>dividindo (÷)</td></tr><tr><td>dividindo (÷)</td><td>multiplicando (×)</td></tr></tbody></table>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><b>2x + 7 = 19</b></p>
+<ol><li>O 7 está somando → passa subtraindo: 2x = 19 − 7 → <b>2x = 12</b></li>
+<li>O 2 está multiplicando o x → passa dividindo: x = 12 ÷ 2 → <b>x = 6</b></li></ol>
+<p>✅ Conferindo: 2 · 6 + 7 = 12 + 7 = 19. Certo!</p></div>
+<div class="box box-tip"><div class="box-title">Dica de ouro</div><p>Sempre confira a resposta substituindo o valor de x na equação original. Se os dois lados derem o mesmo número, você acertou.</p></div>`,
+          quiz: ['c10-01']
+        },
+        {
+          html: `
+<h2>Equações com parênteses, x dos dois lados e frações</h2>
+<h3>1) Parênteses: use a distributiva</h3>
+<p>Multiplique o número de fora por <b>cada</b> termo de dentro: 3(x − 2) = 3x − 6.</p>
+<h3>2) x dos dois lados</h3>
+<p>Junte todos os termos com x de um lado e os números do outro (lembrando de trocar o sinal ao "passar").</p>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><b>4(x + 1) = 2x + 10</b></p>
+<ol><li>Distributiva: 4x + 4 = 2x + 10</li>
+<li>x para a esquerda, números para a direita: 4x − 2x = 10 − 4</li>
+<li>2x = 6 → <b>x = 3</b></li></ol></div>
+<h3>3) Frações: tire o MMC</h3>
+<p>Quando há denominadores, multiplique tudo pelo <b>MMC</b> deles para "sumir" com as frações.</p>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><b>x/2 + x/4 = 9</b></p>
+<ol><li>MMC(2, 4) = 4. Multiplicando tudo por 4: 2x + x = 36</li>
+<li>3x = 36 → <b>x = 12</b></li></ol></div>
+<div class="box box-warn"><div class="box-title">Atenção ao sinal de menos!</div><p>−2(x − 3) = −2x <b>+</b> 6. Menos vezes menos dá mais.</p></div>`,
+          quiz: ['c10-02', 'c10-03', 'c10-04', 'c10-05']
+        }
+      ]
+    },
+    {
+      title: 'Resolvendo problemas com equações',
+      sections: [
+        {
+          html: `
+<h2>Traduzindo o português para a matemática</h2>
+<p>Muitos problemas viram equações. O segredo é <b>traduzir</b> as frases:</p>
+<table class="tbl"><thead><tr><th>Frase</th><th>Matemática</th></tr></thead><tbody>
+<tr><td>um número</td><td>x</td></tr>
+<tr><td>o dobro de um número</td><td>2x</td></tr>
+<tr><td>o triplo de um número</td><td>3x</td></tr>
+<tr><td>a metade de um número</td><td>x/2</td></tr>
+<tr><td>a terça parte de um número</td><td>x/3</td></tr>
+<tr><td>um número aumentado de 5</td><td>x + 5</td></tr>
+<tr><td>a diferença entre um número e 4</td><td>x − 4</td></tr>
+<tr><td>três números consecutivos</td><td>x, x + 1, x + 2</td></tr></tbody></table>
+<h3>Passo a passo</h3>
+<ol class="steps"><li><b>Leia</b> o problema com calma (duas vezes, se precisar).</li>
+<li><b>Escolha</b> quem vai ser o x (geralmente o que a pergunta pede).</li>
+<li><b>Monte</b> a equação.</li>
+<li><b>Resolva</b>.</li>
+<li><b>Confira</b> e responda exatamente o que foi perguntado.</li></ol>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><i>"A idade de Lia somada ao dobro da idade dela dá 42 anos. Qual a idade de Lia?"</i></p>
+<p>Idade de Lia = x → x + 2x = 42 → 3x = 42 → <b>x = 14 anos</b>.</p></div>`,
+          quiz: ['c10-06', 'c10-07', 'c10-08', 'c10-09']
+        }
+      ]
+    },
+    {
+      title: 'Inequações do 1º grau',
+      sections: [
+        {
+          html: `
+<h2>O que é uma inequação?</h2>
+<p>É parecida com a equação, mas em vez do <b>=</b> usamos sinais de <b>desigualdade</b>:</p>
+<table class="tbl"><tbody>
+<tr><td><b>&gt;</b></td><td>maior que</td></tr>
+<tr><td><b>&lt;</b></td><td>menor que</td></tr>
+<tr><td><b>≥</b></td><td>maior ou igual a</td></tr>
+<tr><td><b>≤</b></td><td>menor ou igual a</td></tr></tbody></table>
+<p>A resposta de uma inequação não é um único número, e sim um <b>conjunto de números</b>. Exemplo: x &gt; 3 significa "qualquer número maior que 3".</p>
+<h3>Como resolver</h3>
+<p>Igualzinho à equação, com <b>uma regra especial</b>:</p>
+<div class="box box-warn"><div class="box-title">Regra de ouro das inequações</div>
+<p>Se você <b>multiplicar ou dividir os dois lados por um número negativo</b>, o sinal da desigualdade <b>vira</b> (&gt; vira &lt;, ≤ vira ≥).</p></div>
+<div class="box box-ex"><div class="box-title">Exemplo 1</div>
+<p><b>3x − 1 ≤ 11</b> → 3x ≤ 12 → <b>x ≤ 4</b></p></div>
+<div class="box box-ex"><div class="box-title">Exemplo 2 (com número negativo)</div>
+<p><b>−2x &gt; 8</b> → dividindo por −2, o sinal vira → <b>x &lt; −4</b></p>
+<p>✅ Conferindo com x = −5: −2 · (−5) = 10, e 10 &gt; 8. Certo!</p></div>
+<div class="box box-tip"><div class="box-title">Problemas do dia a dia</div><p>Palavras como "no máximo", "no mínimo", "pelo menos", "mais barato que" indicam inequações. Se a resposta precisa ser um número inteiro (pessoas, ônibus...), arredonde com bom senso!</p></div>`,
+          quiz: ['c10-10', 'c10-11', 'c10-12', 'c10-13', 'c10-26']
+        }
+      ]
+    },
+    {
+      title: 'Sistemas de equações (x e y)',
+      sections: [
+        {
+          html: `
+<h2>O que é um sistema de equações?</h2>
+<p>É quando temos <b>duas incógnitas</b> (x e y) e <b>duas equações</b> que precisam ser verdadeiras <b>ao mesmo tempo</b>. A solução é um <b>par</b> de valores (x, y).</p>
+<div class="formula">{ x + y = 10 &nbsp;&nbsp; e &nbsp;&nbsp; x − y = 4 } &nbsp;→&nbsp; x = 7 e y = 3</div>
+<h2>Método da substituição</h2>
+<ol class="steps"><li><b>Isole</b> uma letra em uma das equações (escolha a mais fácil).</li>
+<li><b>Substitua</b> essa expressão na outra equação.</li>
+<li><b>Resolva</b> a equação que sobrou (agora só tem uma letra).</li>
+<li><b>Volte</b> e descubra o valor da outra letra.</li></ol>
+<div class="box box-ex"><div class="box-title">Exemplo 1</div>
+<p>{ y = x + 2 &nbsp; e &nbsp; 2x + y = 11 }</p>
+<ol><li>O y já está isolado: y = x + 2</li>
+<li>Substituindo na 2ª: 2x + (x + 2) = 11</li>
+<li>3x + 2 = 11 → 3x = 9 → <b>x = 3</b></li>
+<li>y = 3 + 2 → <b>y = 5</b></li></ol></div>
+<div class="box box-ex"><div class="box-title">Exemplo 2</div>
+<p>{ x + 2y = 8 &nbsp; e &nbsp; 3x − y = 3 }</p>
+<ol><li>Isolando x na 1ª: x = 8 − 2y</li>
+<li>Substituindo na 2ª: 3(8 − 2y) − y = 3</li>
+<li>24 − 6y − y = 3 → −7y = −21 → <b>y = 3</b></li>
+<li>x = 8 − 2 · 3 → <b>x = 2</b></li></ol></div>`,
+          quiz: ['c10-14', 'c10-15', 'c10-16']
+        },
+        {
+          html: `
+<h2>Método da adição</h2>
+<p>Quando uma das letras aparece com <b>números opostos</b> nas duas equações (como +y e −y), basta <b>somar as equações</b> e essa letra some!</p>
+<div class="box box-ex"><div class="box-title">Exemplo 1</div>
+<p>{ x + y = 9 &nbsp; e &nbsp; x − y = 3 }</p>
+<p>Somando: (x + x) + (y − y) = 9 + 3 → 2x = 12 → <b>x = 6</b>. Depois: 6 + y = 9 → <b>y = 3</b>.</p></div>
+<p>Se não houver opostos, <b>multiplique uma equação</b> por um número que crie os opostos.</p>
+<div class="box box-ex"><div class="box-title">Exemplo 2</div>
+<p>{ 2x + y = 7 &nbsp; e &nbsp; x + y = 5 }</p>
+<p>Multiplicando a 2ª por −1: −x − y = −5. Somando com a 1ª: x = 2. Então 2 + y = 5 → <b>y = 3</b>.</p></div>
+<h3>Problemas com sistemas</h3>
+<p>Use quando o problema fala de <b>duas coisas desconhecidas</b> (carros e motos, inteiras e meias, galinhas e coelhos...). Monte uma equação para a <b>quantidade</b> e outra para o <b>valor</b> (rodas, preço, patas...).</p>
+<div class="box box-tip"><div class="box-title">Qual método usar?</div><p>Letra já isolada ou fácil de isolar → <b>substituição</b>. Letras com números opostos ou iguais → <b>adição</b>. Os dois métodos sempre dão a mesma resposta!</p></div>`,
+          quiz: ['c10-17', 'c10-18']
+        }
+      ]
+    },
+    {
+      title: 'Equação do 2º grau',
+      sections: [
+        {
+          html: `
+<h2>O que é uma equação do 2º grau?</h2>
+<p>É a equação em que o maior expoente do x é <b>2</b>. Formato geral:</p>
+<div class="formula">ax² + bx + c = 0 &nbsp;<small>(com a ≠ 0)</small></div>
+<p>Os números <b>a</b>, <b>b</b> e <b>c</b> são os <b>coeficientes</b>. Exemplo: em 2x² − 3x + 1 = 0, temos a = 2, b = −3 e c = 1. Uma equação do 2º grau pode ter <b>até duas</b> soluções (chamadas <b>raízes</b>).</p>
+<h3>Equações incompletas</h3>
+<p><b>Caso 1 — sem o b (b = 0):</b> isole o x² e tire a raiz quadrada. <b>Não esqueça do ±</b>!</p>
+<div class="box box-ex"><div class="box-title">Exemplo</div><p><b>2x² − 50 = 0</b> → 2x² = 50 → x² = 25 → x = ±5 → <b>x = 5 ou x = −5</b></p></div>
+<p><b>Caso 2 — sem o c (c = 0):</b> coloque o x em evidência. Se um produto dá zero, um dos fatores é zero.</p>
+<div class="box box-ex"><div class="box-title">Exemplo</div><p><b>x² − 4x = 0</b> → x(x − 4) = 0 → <b>x = 0 ou x = 4</b></p></div>
+<div class="box box-warn"><div class="box-title">Erro comum</div><p>Em x² = 25, a resposta não é só 5! (−5)² também dá 25.</p></div>`,
+          quiz: ['c10-19', 'c10-20']
+        },
+        {
+          html: `
+<h2>Fórmula de Bhaskara (equação completa)</h2>
+<p>Para resolver qualquer equação ax² + bx + c = 0, siga dois passos:</p>
+<div class="formula">1º) Δ = b² − 4·a·c</div>
+<div class="formula">2º) x = (−b ± √Δ) / 2a</div>
+<p>O <b>Δ (delta)</b>, chamado discriminante, diz quantas raízes existem:</p>
+<table class="tbl"><tbody>
+<tr><td>Δ &gt; 0</td><td>duas raízes reais diferentes</td></tr>
+<tr><td>Δ = 0</td><td>duas raízes iguais (uma só raiz, "raiz dupla")</td></tr>
+<tr><td>Δ &lt; 0</td><td>nenhuma raiz real</td></tr></tbody></table>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><b>x² − 6x + 8 = 0</b> → a = 1, b = −6, c = 8</p>
+<ol><li>Δ = (−6)² − 4·1·8 = 36 − 32 = 4</li>
+<li>x = (6 ± √4) / 2 = (6 ± 2) / 2</li>
+<li>x' = 8/2 = <b>4</b> &nbsp;e&nbsp; x'' = 4/2 = <b>2</b></li></ol></div>
+<div class="box box-tip"><div class="box-title">Atalho: soma e produto</div><p>Soma das raízes = <b>−b/a</b> e produto das raízes = <b>c/a</b>. No exemplo: soma = 6 e produto = 8 → os números são 2 e 4. Ótimo para conferir!</p></div>`,
+          quiz: ['c10-21', 'c10-22', 'c10-23', 'c10-24', 'c10-25']
+        }
+      ]
+    }
+  ],
+
+  questions: [
+    { id: 'c10-01', n: 'Fácil', q: `Resolva a equação: <b>3x + 5 = 20</b>`, c: 'x = 5', w: ['x = 15', 'x = 25/3', 'x = 7'],
+      e: `3x = 20 − 5 → 3x = 15 → x = 15 ÷ 3 = <b>5</b>.<br>Conferindo: 3·5 + 5 = 20 ✅` },
+    { id: 'c10-02', n: 'Fácil', q: `Resolva: <b>2(x − 3) = x + 4</b>`, c: 'x = 10', w: ['x = 7', 'x = 1', 'x = −2'],
+      e: `Distributiva: 2x − 6 = x + 4 → 2x − x = 4 + 6 → <b>x = 10</b>.` },
+    { id: 'c10-03', n: 'Fácil', q: `Resolva: <b>5x − 7 = 2x + 11</b>`, c: 'x = 6', w: ['x = 4', 'x = 3', 'x = 18/7'],
+      e: `5x − 2x = 11 + 7 → 3x = 18 → <b>x = 6</b>.` },
+    { id: 'c10-04', n: 'Fácil', q: `Resolva: <b>x/3 + 2 = 6</b>`, c: 'x = 12', w: ['x = 4', 'x = 24', 'x = 6'],
+      e: `x/3 = 6 − 2 → x/3 = 4 → x = 4 · 3 = <b>12</b>.` },
+    { id: 'c10-05', n: 'Médio', q: `Resolva: <b>(x + 1)/2 = (x − 2)/3</b>`, c: 'x = −7', w: ['x = 7', 'x = −1', 'x = 5'],
+      e: `Multiplicando em cruz: 3(x + 1) = 2(x − 2) → 3x + 3 = 2x − 4 → x = −4 − 3 = <b>−7</b>.<br>Conferindo: (−6)/2 = −3 e (−9)/3 = −3 ✅` },
+    { id: 'c10-06', n: 'Fácil', q: `O triplo de um número somado a 8 é igual a 35. Que número é esse?`, c: '9', w: ['27', '11', '43/3'],
+      e: `3x + 8 = 35 → 3x = 27 → <b>x = 9</b>.` },
+    { id: 'c10-07', n: 'Médio', q: `Um pai tem o triplo da idade do filho. Juntos, eles têm 48 anos. Qual é a idade do filho?`, c: '12 anos', w: ['16 anos', '36 anos', '24 anos'],
+      e: `Filho = x, pai = 3x → x + 3x = 48 → 4x = 48 → <b>x = 12</b>. (O pai tem 36.)` },
+    { id: 'c10-08', n: 'Médio', q: `O comprimento de um retângulo é o dobro da largura, e o perímetro é 54 cm. Qual é o comprimento?`, c: '18 cm', w: ['9 cm', '27 cm', '12 cm'],
+      e: `Largura = x, comprimento = 2x. Perímetro = 2·(2x + x) = 6x = 54 → x = 9. Comprimento = 2·9 = <b>18 cm</b>.` },
+    { id: 'c10-09', n: 'Médio', q: `A soma de três números inteiros consecutivos é 72. Qual é o maior deles?`, c: '25', w: ['24', '23', '26'],
+      e: `x + (x + 1) + (x + 2) = 72 → 3x + 3 = 72 → 3x = 69 → x = 23. Os números são 23, 24 e 25. O maior é <b>25</b>.` },
+    { id: 'c10-10', n: 'Fácil', q: `Qual é a solução da inequação <b>2x − 4 &gt; 6</b>?`, c: 'x > 5', w: ['x < 5', 'x > 1', 'x ≥ 5'],
+      e: `2x &gt; 6 + 4 → 2x &gt; 10 → <b>x &gt; 5</b>. Como o sinal é "&gt;" (e não "≥"), o 5 não faz parte da resposta.` },
+    { id: 'c10-11', n: 'Médio', q: `Resolva a inequação <b>−3x + 2 ≤ 11</b>.`, c: 'x ≥ −3', w: ['x ≤ −3', 'x ≥ 3', 'x ≤ 3'],
+      e: `−3x ≤ 9. Dividindo por −3 (negativo!), o sinal <b>vira</b>: <b>x ≥ −3</b>.` },
+    { id: 'c10-12', n: 'Médio', q: `Qual é o <b>menor número inteiro</b> que satisfaz 4x − 1 &gt; 2x + 6?`, c: '4', w: ['3', '5', '7'],
+      e: `4x − 2x &gt; 6 + 1 → 2x &gt; 7 → x &gt; 3,5. O menor inteiro maior que 3,5 é <b>4</b>.` },
+    { id: 'c10-13', n: 'Estilo ENEM', q: `Uma operadora oferece dois planos de celular:<br>• Plano A: R$ 20,00 fixos + R$ 0,40 por minuto;<br>• Plano B: R$ 36,00 fixos + R$ 0,20 por minuto.<br>Para quantos minutos mensais o Plano A é mais barato que o B?`,
+      c: 'Para menos de 80 minutos', w: ['Para mais de 80 minutos', 'Para menos de 40 minutos', 'Os dois planos sempre custam o mesmo'],
+      e: `A mais barato: 20 + 0,40x &lt; 36 + 0,20x → 0,20x &lt; 16 → x &lt; 80. Então o Plano A compensa para <b>menos de 80 minutos</b>.` },
+    { id: 'c10-14', n: 'Fácil', q: `Resolva o sistema: <b>x + y = 10</b> e <b>x − y = 4</b>`, c: 'x = 7 e y = 3', w: ['x = 6 e y = 4', 'x = 3 e y = 7', 'x = 8 e y = 2'],
+      e: `Pela adição: 2x = 14 → x = 7. Então 7 + y = 10 → y = 3. Resposta: <b>x = 7 e y = 3</b>.` },
+    { id: 'c10-15', n: 'Fácil', q: `Resolva por substituição: <b>y = 2x</b> e <b>x + y = 15</b>`, c: 'x = 5 e y = 10', w: ['x = 10 e y = 5', 'x = 3 e y = 12', 'x = 7,5 e y = 7,5'],
+      e: `Substituindo y = 2x: x + 2x = 15 → 3x = 15 → x = 5. Então y = 2·5 = 10. Resposta: <b>x = 5 e y = 10</b>.` },
+    { id: 'c10-16', n: 'Médio', q: `Resolva: <b>2x + 3y = 12</b> e <b>x − y = 1</b>`, c: 'x = 3 e y = 2', w: ['x = 2 e y = 3', 'x = 4 e y = 3', 'x = 1 e y = 0'],
+      e: `Da 2ª: x = 1 + y. Substituindo: 2(1 + y) + 3y = 12 → 2 + 5y = 12 → y = 2. Então x = 1 + 2 = 3. Resposta: <b>x = 3 e y = 2</b>.` },
+    { id: 'c10-17', n: 'Médio', q: `Em um estacionamento há carros e motos, num total de 20 veículos e 56 rodas. Quantas motos há?`, c: '12', w: ['8', '10', '14'],
+      e: `c + m = 20 e 4c + 2m = 56. Da 1ª: m = 20 − c. Substituindo: 4c + 40 − 2c = 56 → 2c = 16 → c = 8. Logo m = <b>12 motos</b>.` },
+    { id: 'c10-18', n: 'Estilo ENEM', q: `Numa lanchonete, 2 sanduíches e 1 suco custam R$ 19,00, e 1 sanduíche e 2 sucos custam R$ 14,00. Quanto custa um sanduíche?`, c: 'R$ 8,00', w: ['R$ 3,00', 'R$ 5,00', 'R$ 6,50'],
+      e: `2s + j = 19 e s + 2j = 14. Somando: 3s + 3j = 33 → s + j = 11. Subtraindo a 2ª da 1ª: s − j = 5. Somando essas duas: 2s = 16 → <b>s = 8</b> (e o suco custa 3).` },
+    { id: 'c10-19', n: 'Fácil', q: `Quais são as raízes de <b>x² − 49 = 0</b>?`, c: 'x = 7 ou x = −7', w: ['Apenas x = 7', 'x = 49', 'x = 24,5'],
+      e: `x² = 49 → x = ±√49 → <b>x = 7 ou x = −7</b>. Lembre: (−7)² também é 49!` },
+    { id: 'c10-20', n: 'Fácil', q: `Quais são as raízes de <b>x² − 5x = 0</b>?`, c: 'x = 0 ou x = 5', w: ['Apenas x = 5', 'x = −5 ou x = 5', 'x = 0 ou x = −5'],
+      e: `Fator comum: x(x − 5) = 0. Então x = 0 ou x − 5 = 0 → <b>x = 0 ou x = 5</b>.` },
+    { id: 'c10-21', n: 'Médio', q: `Resolva usando Bhaskara: <b>x² − 5x + 6 = 0</b>`, c: 'x = 2 ou x = 3', w: ['x = −2 ou x = −3', 'x = 1 ou x = 6', 'x = −1 ou x = 6'],
+      e: `a = 1, b = −5, c = 6. Δ = 25 − 24 = 1. x = (5 ± 1)/2 → <b>x = 3 ou x = 2</b>. (Soma 5 e produto 6 ✅)` },
+    { id: 'c10-22', n: 'Médio', q: `Sobre a equação <b>x² + 2x + 5 = 0</b>, podemos afirmar que:`, c: 'Não tem raízes reais', w: ['Tem duas raízes reais diferentes', 'Tem duas raízes reais iguais', 'Tem uma raiz igual a −1'],
+      e: `Δ = 2² − 4·1·5 = 4 − 20 = −16. Como Δ &lt; 0, a equação <b>não tem raízes reais</b>.` },
+    { id: 'c10-23', n: 'Médio', q: `Resolva: <b>2x² − 8x + 8 = 0</b>`, c: 'Apenas x = 2 (raiz dupla)', w: ['x = 2 ou x = −2', 'x = 4', 'x = 0 ou x = 4'],
+      e: `Δ = 64 − 4·2·8 = 64 − 64 = 0 → raiz dupla. x = 8/(2·2) = <b>2</b>.` },
+    { id: 'c10-24', n: 'Estilo ENEM', q: `Um terreno retangular tem lados medindo x metros e (x + 3) metros, e área de 40 m². Quanto vale x?`, c: '5', w: ['8', '−8', '10'],
+      e: `x(x + 3) = 40 → x² + 3x − 40 = 0. Δ = 9 + 160 = 169, √Δ = 13. x = (−3 ± 13)/2 → x = 5 ou x = −8. Medida não pode ser negativa: <b>x = 5</b>.` },
+    { id: 'c10-25', n: 'Difícil', q: `Qual equação tem raízes cuja <b>soma é 7</b> e cujo <b>produto é 10</b>?`, c: 'x² − 7x + 10 = 0', w: ['x² + 7x + 10 = 0', 'x² − 10x + 7 = 0', 'x² + 7x − 10 = 0'],
+      e: `Com a = 1: soma = −b e produto = c. Soma 7 → b = −7; produto 10 → c = 10. Equação: <b>x² − 7x + 10 = 0</b> (raízes 2 e 5).` },
+    { id: 'c10-26', n: 'Estilo ENEM', q: `Uma escola vai levar 250 alunos a uma excursão em ônibus de 40 lugares. Qual é o número <b>mínimo</b> de ônibus necessário?`, c: '7', w: ['6', '8', '5'],
+      e: `40n ≥ 250 → n ≥ 6,25. Não dá para alugar "um quarto de ônibus"! O menor inteiro que serve é <b>7</b>.` }
+  ]
+});
+
+</script>
+<script>
+/* Capítulo 11 — Formas Circulares (circunferência e círculo) */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+  id: 'cap11',
+  num: 11,
+  title: 'Formas Circulares',
+  icon: '⭕',
+  color: '#0E9F9E',
+  description: 'Circunferência e círculo: elementos, comprimento, área, coroa, setor, ângulos e posições relativas.',
+
+  lessons: [
+    {
+      title: 'Circunferência, círculo e seus elementos',
+      sections: [
+        {
+          html: `
+<h2>Circunferência ou círculo?</h2>
+<p>Parecem a mesma coisa, mas não são!</p>
+<ul><li><b>Circunferência</b> é só a <b>linha</b> (o contorno). Exemplo: um bambolê, o aro de uma bicicleta.</li>
+<li><b>Círculo</b> é a <b>região inteira</b>: o contorno mais tudo o que está dentro. Exemplo: uma pizza, uma moeda.</li></ul>
+<p>Todos os pontos da circunferência ficam à <b>mesma distância</b> de um ponto central, chamado <b>centro</b>.</p>
+<figure class="fig"><svg viewBox="0 0 260 220" role="img" aria-label="Circunferência com centro O, raio, diâmetro, corda e arco destacados">
+<circle cx="130" cy="110" r="90" fill="#E6FAF9" stroke="#0E9F9E" stroke-width="3"/>
+<path d="M66.4 46.4 A90 90 0 0 1 130 20" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+<line x1="40" y1="110" x2="220" y2="110" stroke="#5B4BDB" stroke-width="3"/>
+<line x1="130" y1="110" x2="193.6" y2="46.4" stroke="#F08C1C" stroke-width="3"/>
+<line x1="52.1" y1="155" x2="207.9" y2="155" stroke="#E0457B" stroke-width="3"/>
+<circle cx="130" cy="110" r="4.5" fill="#1E2235"/>
+<text x="118" y="128" font-size="14" font-weight="700" fill="#1E2235">O</text>
+<text x="168" y="70" font-size="13" font-weight="700" fill="#C2410C">raio</text>
+<text x="150" y="103" font-size="13" font-weight="700" fill="#4338CA">diâmetro</text>
+<text x="113" y="148" font-size="13" font-weight="700" fill="#BE185D">corda</text>
+<text x="58" y="28" font-size="13" font-weight="700" fill="#15803D">arco</text>
+</svg><figcaption>Elementos da circunferência</figcaption></figure>
+<table class="tbl"><thead><tr><th>Elemento</th><th>O que é</th></tr></thead><tbody>
+<tr><td><b>Centro (O)</b></td><td>Ponto do meio, à mesma distância de todos os pontos da circunferência.</td></tr>
+<tr><td><b>Raio (r)</b></td><td>Segmento do centro até a circunferência.</td></tr>
+<tr><td><b>Corda</b></td><td>Segmento que liga dois pontos da circunferência.</td></tr>
+<tr><td><b>Diâmetro (d)</b></td><td>Corda que passa pelo centro. É a <b>maior corda</b> possível.</td></tr>
+<tr><td><b>Arco</b></td><td>Um "pedaço" da circunferência entre dois pontos.</td></tr></tbody></table>
+<div class="formula">d = 2 · r &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = d ÷ 2</div>`,
+          quiz: ['c11-01', 'c11-02', 'c11-03', 'c11-04', 'c11-05']
+        }
+      ]
+    },
+    {
+      title: 'Comprimento da circunferência e o número π',
+      sections: [
+        {
+          html: `
+<h2>Descobrindo o π (pi)</h2>
+<p>Faça uma experiência: pegue uma lata, contorne-a com um barbante e meça o barbante (o <b>comprimento</b> da circunferência). Depois meça o <b>diâmetro</b> da lata. Divida um pelo outro:</p>
+<div class="formula">comprimento ÷ diâmetro ≈ 3,14</div>
+<p>Isso acontece com <b>qualquer</b> circunferência, pequena ou gigante! Esse número especial se chama <b>π (pi)</b>. Ele tem infinitas casas decimais (3,14159265...), por isso usamos aproximações como <b>3,14</b> ou até <b>3</b>.</p>
+<h3>Fórmula do comprimento</h3>
+<div class="formula">C = 2 · π · r &nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp;&nbsp; C = π · d</div>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p>Qual o comprimento de uma circunferência de raio 4 cm? (use π = 3,14)</p>
+<p>C = 2 · 3,14 · 4 = <b>25,12 cm</b></p></div>
+<div class="box box-ex"><div class="box-title">Caminho inverso</div>
+<p>Se C = 31,4 cm, qual é o raio? 31,4 = 2 · 3,14 · r → 31,4 = 6,28 · r → r = <b>5 cm</b>.</p></div>`,
+          quiz: ['c11-06', 'c11-07', 'c11-08', 'c11-11']
+        },
+        {
+          html: `
+<h2>Rodas, voltas e pistas</h2>
+<p>Quando uma roda dá <b>uma volta completa</b> sem escorregar, ela anda exatamente o comprimento da sua circunferência.</p>
+<div class="formula">distância = número de voltas × C</div>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p>Uma roda de raio 20 cm dá 50 voltas. Quanto ela anda? (π = 3,14)</p>
+<ol><li>C = 2 · 3,14 · 20 = 125,6 cm</li>
+<li>Distância = 50 · 125,6 = 6 280 cm = <b>62,8 m</b></li></ol></div>
+<div class="box box-warn"><div class="box-title">Cuidado com as unidades</div><p>1 m = 100 cm e 1 km = 1 000 m. Leia o que a pergunta pede antes de responder!</p></div>`,
+          quiz: ['c11-09', 'c11-10', 'c11-26']
+        }
+      ]
+    },
+    {
+      title: 'Área do círculo, coroa e setor',
+      sections: [
+        {
+          html: `
+<h2>Área do círculo</h2>
+<p>A área mede o <b>espaço ocupado</b> pelo círculo (em cm², m²...). Imagine cortar uma pizza em fatias bem finas e encaixá-las alternando as pontas: vira quase um <b>retângulo</b> de base π·r e altura r. Por isso:</p>
+<div class="formula">A = π · r²</div>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p>Área de um círculo de raio 5 cm (π = 3,14): A = 3,14 · 5² = 3,14 · 25 = <b>78,5 cm²</b></p></div>
+<div class="box box-warn"><div class="box-title">Pegadinha clássica</div><p>Se o problema der o <b>diâmetro</b>, divida por 2 primeiro para achar o raio!</p></div>
+<div class="box box-tip"><div class="box-title">Curiosidade importante</div><p>Como o raio está ao quadrado, se o raio <b>dobra</b>, a área fica <b>4 vezes</b> maior (2² = 4). Se triplica, fica 9 vezes maior (3² = 9).</p></div>`,
+          quiz: ['c11-12', 'c11-13', 'c11-15', 'c11-14']
+        },
+        {
+          html: `
+<h2>Coroa circular</h2>
+<p>É a região entre <b>dois círculos com o mesmo centro</b> (como um CD, ou uma rosquinha vista de cima). Calcule a área do grande e tire a do pequeno:</p>
+<div class="formula">A = π · (R² − r²)</div>
+<h2>Setor circular</h2>
+<p>É uma "fatia de pizza": a região entre dois raios. Sua área é uma <b>fração</b> do círculo, de acordo com o ângulo α:</p>
+<div class="formula">A = (α ÷ 360°) · π · r²</div>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p>Setor de 60° em um círculo de raio 6 cm (π = 3,14): 60/360 = 1/6 do círculo. A = (1/6) · 3,14 · 36 = <b>18,84 cm²</b></p></div>`,
+          quiz: ['c11-16', 'c11-17', 'c11-25', 'c11-18']
+        }
+      ]
+    },
+    {
+      title: 'Ângulos e posições na circunferência',
+      sections: [
+        {
+          html: `
+<h2>Ângulo central e ângulo inscrito</h2>
+<p>Uma volta completa na circunferência tem <b>360°</b>.</p>
+<ul><li><b>Ângulo central:</b> o vértice está no <b>centro</b>. Ele mede o mesmo que o arco que "enxerga".</li>
+<li><b>Ângulo inscrito:</b> o vértice está <b>em cima da circunferência</b>. Ele mede a <b>metade</b> do arco (ou do ângulo central que enxerga o mesmo arco).</li></ul>
+<div class="formula">ângulo inscrito = ângulo central ÷ 2</div>
+<div class="box box-ex"><div class="box-title">Exemplo</div><p>Se o ângulo central mede 100°, o inscrito no mesmo arco mede <b>50°</b>.</p></div>
+<div class="box box-tip"><div class="box-title">Caso especial</div><p>Um ângulo inscrito que "enxerga" o diâmetro (meia volta = 180°) mede <b>90°</b>. Por isso, todo triângulo inscrito com um lado sendo diâmetro é <b>retângulo</b>.</p></div>
+<div class="box box-ex"><div class="box-title">No relógio</div><p>O relógio tem 12 números em 360° → cada "hora" vale 360 ÷ 12 = <b>30°</b>. Às 3h, os ponteiros formam 3 · 30° = 90°.</p></div>`,
+          quiz: ['c11-19', 'c11-20', 'c11-21', 'c11-24']
+        },
+        {
+          html: `
+<h2>Posições de uma reta e uma circunferência</h2>
+<p>Compare a distância <b>d</b> do centro até a reta com o raio <b>r</b>:</p>
+<table class="tbl"><thead><tr><th>Situação</th><th>Nome</th><th>Pontos em comum</th></tr></thead><tbody>
+<tr><td>d &lt; r</td><td><b>Secante</b></td><td>2 pontos (a reta "corta")</td></tr>
+<tr><td>d = r</td><td><b>Tangente</b></td><td>1 ponto (a reta "encosta")</td></tr>
+<tr><td>d &gt; r</td><td><b>Externa</b></td><td>nenhum</td></tr></tbody></table>
+<div class="box box-tip"><div class="box-title">Fato útil</div><p>A reta tangente é sempre <b>perpendicular</b> (forma 90°) ao raio no ponto onde encosta.</p></div>`,
+          quiz: ['c11-22', 'c11-23']
+        }
+      ]
+    }
+  ],
+
+  questions: [
+    { id: 'c11-01', n: 'Fácil', q: `Qual a diferença entre <b>circunferência</b> e <b>círculo</b>?`,
+      c: 'A circunferência é só o contorno; o círculo é o contorno mais a região de dentro',
+      w: ['O círculo é só o contorno; a circunferência é a região de dentro', 'São exatamente a mesma coisa', 'O círculo é apenas o ponto central'],
+      e: `A <b>circunferência</b> é a linha (como um bambolê). O <b>círculo</b> é a região toda, contorno + interior (como uma pizza).` },
+    { id: 'c11-02', n: 'Fácil', q: `Uma circunferência tem raio de 7 cm. Quanto mede o diâmetro?`, c: '14 cm', w: ['3,5 cm', '7 cm', '21 cm'],
+      e: `O diâmetro é o dobro do raio: d = 2 · 7 = <b>14 cm</b>.` },
+    { id: 'c11-03', n: 'Fácil', q: `Qual é a <b>maior corda</b> de uma circunferência?`, c: 'O diâmetro', w: ['O raio', 'O arco', 'A reta tangente'],
+      e: `O diâmetro é a corda que passa pelo centro e é a maior possível. O raio não é corda (não liga dois pontos da circunferência) e o arco é um pedaço curvo.` },
+    { id: 'c11-04', n: 'Fácil', q: `O diâmetro de uma roda mede 25 cm. Quanto mede o raio?`, c: '12,5 cm', w: ['50 cm', '25 cm', '5 cm'],
+      e: `r = d ÷ 2 = 25 ÷ 2 = <b>12,5 cm</b>.` },
+    { id: 'c11-05', n: 'Fácil', q: `Como se chama o segmento que liga dois pontos quaisquer da circunferência?`, c: 'Corda', w: ['Raio', 'Centro', 'Arco'],
+      e: `<b>Corda</b> liga dois pontos da circunferência. Se ela passar pelo centro, é chamada de diâmetro.` },
+    { id: 'c11-06', n: 'Fácil', q: `Qual é o comprimento de uma circunferência de raio 5 cm? (use π = 3,14)`, c: '31,4 cm', w: ['15,7 cm', '78,5 cm', '62,8 cm'],
+      e: `C = 2 · π · r = 2 · 3,14 · 5 = <b>31,4 cm</b>. (78,5 seria a área — não confunda!)` },
+    { id: 'c11-07', n: 'Médio', q: `Uma roda tem 60 cm de diâmetro. Qual é o comprimento da sua circunferência? (π = 3,14)`, c: '188,4 cm', w: ['94,2 cm', '376,8 cm', '282,6 cm'],
+      e: `Com o diâmetro, use C = π · d = 3,14 · 60 = <b>188,4 cm</b>.` },
+    { id: 'c11-08', n: 'Médio', q: `Uma circunferência tem comprimento de 62,8 cm. Qual é o raio? (π = 3,14)`, c: '10 cm', w: ['20 cm', '5 cm', '31,4 cm'],
+      e: `62,8 = 2 · 3,14 · r → 62,8 = 6,28 · r → r = 62,8 ÷ 6,28 = <b>10 cm</b>.` },
+    { id: 'c11-09', n: 'Estilo ENEM', q: `A roda de uma bicicleta tem 30 cm de raio. Quantos <b>metros</b> a bicicleta percorre quando a roda dá 100 voltas? (π = 3,14)`, c: '188,4 m', w: ['94,2 m', '1 884 m', '18,84 m'],
+      e: `C = 2 · 3,14 · 30 = 188,4 cm por volta. Em 100 voltas: 18 840 cm. Dividindo por 100 para passar a metros: <b>188,4 m</b>.` },
+    { id: 'c11-10', n: 'Médio', q: `Uma pista circular tem raio de 50 m. Quantos metros um atleta corre ao dar 4 voltas? (π = 3)`, c: '1 200 m', w: ['600 m', '300 m', '2 400 m'],
+      e: `Uma volta: C = 2 · 3 · 50 = 300 m. Quatro voltas: 4 · 300 = <b>1 200 m</b>.` },
+    { id: 'c11-11', n: 'Médio', q: `O número π (pi) representa:`, c: 'A razão entre o comprimento e o diâmetro de qualquer circunferência',
+      w: ['A razão entre o raio e o diâmetro', 'Um número exatamente igual a 3,14', 'A área dividida pelo raio'],
+      e: `π = C ÷ d, para qualquer circunferência. Ele vale aproximadamente 3,14159..., com infinitas casas — 3,14 é só uma aproximação. (Raio ÷ diâmetro é sempre 0,5.)` },
+    { id: 'c11-12', n: 'Fácil', q: `Qual é a área de um círculo de raio 3 cm? (π = 3,14)`, c: '28,26 cm²', w: ['18,84 cm²', '9,42 cm²', '56,52 cm²'],
+      e: `A = π · r² = 3,14 · 3² = 3,14 · 9 = <b>28,26 cm²</b>. (18,84 seria o comprimento.)` },
+    { id: 'c11-13', n: 'Médio', q: `Uma pizza tem 40 cm de diâmetro. Qual é a sua área? (π = 3,14)`, c: '1 256 cm²', w: ['5 024 cm²', '125,6 cm²', '628 cm²'],
+      e: `Raio = 40 ÷ 2 = 20 cm. A = 3,14 · 20² = 3,14 · 400 = <b>1 256 cm²</b>. Quem usou 40 como raio chegou em 5 024 (pegadinha!).` },
+    { id: 'c11-14', n: 'Médio', q: `Se o raio de um círculo <b>dobrar</b>, o que acontece com a área?`, c: 'Fica 4 vezes maior', w: ['Dobra', 'Triplica', 'Continua igual'],
+      e: `A = π · r². Com raio 2r: π · (2r)² = π · 4r² → a área fica <b>4 vezes maior</b>.` },
+    { id: 'c11-15', n: 'Médio', q: `Um círculo tem área de 314 m². Qual é o raio? (π = 3,14)`, c: '10 m', w: ['100 m', '5 m', '50 m'],
+      e: `314 = 3,14 · r² → r² = 100 → r = <b>10 m</b>.` },
+    { id: 'c11-16', n: 'Médio', q: `Calcule a área da coroa circular formada por círculos de raios 5 cm e 3 cm (mesmo centro). (π = 3,14)`, c: '50,24 cm²', w: ['12,56 cm²', '6,28 cm²', '78,5 cm²'],
+      e: `A = π · (R² − r²) = 3,14 · (25 − 9) = 3,14 · 16 = <b>50,24 cm²</b>.` },
+    { id: 'c11-17', n: 'Fácil', q: `Qual é a área de um <b>semicírculo</b> (metade de um círculo) de raio 4 cm? (π = 3,14)`, c: '25,12 cm²', w: ['50,24 cm²', '12,56 cm²', '6,28 cm²'],
+      e: `Círculo inteiro: 3,14 · 16 = 50,24 cm². Metade: <b>25,12 cm²</b>.` },
+    { id: 'c11-18', n: 'Difícil', q: `Uma pizzaria vende, pelo mesmo preço, <b>1 pizza grande</b> de 40 cm de diâmetro ou <b>2 pizzas médias</b> de 30 cm de diâmetro. Qual opção tem mais pizza?`,
+      c: 'As duas médias', w: ['A grande', 'As duas opções têm a mesma quantidade', 'Não dá para saber sem o valor de π'],
+      e: `Grande: r = 20 → π · 400 = 400π. Médias: r = 15 → 2 · π · 225 = 450π. Como 450π &gt; 400π, <b>as duas médias</b> têm mais pizza. (O π aparece dos dois lados, então nem precisa do valor dele!)` },
+    { id: 'c11-19', n: 'Fácil', q: `Um ângulo central mede 80°. Quanto mede um ângulo inscrito que "enxerga" o mesmo arco?`, c: '40°', w: ['80°', '160°', '20°'],
+      e: `Ângulo inscrito = metade do central = 80° ÷ 2 = <b>40°</b>.` },
+    { id: 'c11-20', n: 'Médio', q: `Um ângulo inscrito mede 35°. Quanto mede o arco correspondente?`, c: '70°', w: ['35°', '17,5°', '145°'],
+      e: `O arco mede o dobro do ângulo inscrito: 2 · 35° = <b>70°</b>.` },
+    { id: 'c11-21', n: 'Médio', q: `Quanto mede um ângulo inscrito cujos lados passam pelas extremidades de um <b>diâmetro</b>?`, c: '90°', w: ['180°', '45°', '60°'],
+      e: `O diâmetro determina um arco de 180°. O ângulo inscrito vale a metade: <b>90°</b>.` },
+    { id: 'c11-22', n: 'Fácil', q: `Uma reta que toca a circunferência em <b>um único ponto</b> é chamada de:`, c: 'Tangente', w: ['Secante', 'Externa', 'Diâmetro'],
+      e: `<b>Tangente</b> "encosta" em 1 ponto. Secante corta em 2 pontos; externa não toca.` },
+    { id: 'c11-23', n: 'Médio', q: `A distância do centro de uma circunferência de raio 6 cm até uma reta é 4 cm. A reta é:`, c: 'Secante', w: ['Tangente', 'Externa', 'Impossível saber'],
+      e: `d = 4 &lt; r = 6 → a reta corta a circunferência em 2 pontos: <b>secante</b>.` },
+    { id: 'c11-24', n: 'Médio', q: `Qual é o menor ângulo formado pelos ponteiros de um relógio às <b>4 horas</b> em ponto?`, c: '120°', w: ['90°', '100°', '150°'],
+      e: `Cada hora corresponde a 360° ÷ 12 = 30°. Às 4h: 4 · 30° = <b>120°</b>.` },
+    { id: 'c11-25', n: 'Médio', q: `Qual é a área de um setor circular de 90° em um círculo de raio 10 cm? (π = 3,14)`, c: '78,5 cm²', w: ['314 cm²', '157 cm²', '31,4 cm²'],
+      e: `90° é 1/4 de 360°. Círculo inteiro: 3,14 · 100 = 314 cm². Um quarto: <b>78,5 cm²</b>.` },
+    { id: 'c11-26', n: 'Estilo ENEM', q: `Um canteiro circular de raio 2 m será cercado com <b>3 voltas</b> de arame. Quantos metros de arame são necessários? (π = 3,14)`, c: '37,68 m', w: ['12,56 m', '25,12 m', '18,84 m'],
+      e: `Uma volta: C = 2 · 3,14 · 2 = 12,56 m. Três voltas: 3 · 12,56 = <b>37,68 m</b>.` }
+  ]
+});
+
+</script>
+<script>
+/* Capítulo 12 — Proporção */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+  id: 'cap12',
+  num: 12,
+  title: 'Proporção',
+  icon: '⚗️',
+  color: '#E07A10',
+  description: 'Razão, escala, velocidade, proporção, grandezas proporcionais, regra de três simples e composta e porcentagem.',
+
+  lessons: [
+    {
+      title: 'Razão',
+      sections: [
+        {
+          html: `
+<h2>O que é razão?</h2>
+<p><b>Razão</b> é uma forma de <b>comparar dois números por meio de uma divisão</b>. A razão entre a e b (com b ≠ 0) é:</p>
+<div class="formula">a/b &nbsp;&nbsp;ou&nbsp;&nbsp; a : b &nbsp;&nbsp;<small>(lê-se "a está para b")</small></div>
+<p>A <b>ordem importa</b>: a razão de 2 para 3 é 2/3, e a de 3 para 2 é 3/2.</p>
+<div class="box box-ex"><div class="box-title">Exemplo</div>
+<p>Numa sala há 12 meninos e 18 meninas. A razão entre meninos e meninas é 12/18. Simplificando (÷6): <b>2/3</b>. Ou seja, para cada 2 meninos há 3 meninas.</p></div>
+<div class="box box-warn"><div class="box-title">Leia com atenção</div><p>"Meninas em relação ao <b>total</b>" é diferente de "meninas em relação aos <b>meninos</b>"!</p></div>`,
+          quiz: ['c12-01', 'c12-02']
+        },
+        {
+          html: `
+<h2>Razões especiais do dia a dia</h2>
+<h3>Escala</h3>
+<div class="formula">escala = medida no desenho ÷ medida real &nbsp;<small>(na mesma unidade!)</small></div>
+<p>Escala 1 : 100 000 significa que 1 cm no mapa equivale a 100 000 cm (= 1 km) na realidade.</p>
+<h3>Velocidade média</h3>
+<div class="formula">velocidade = distância ÷ tempo</div>
+<p>Um carro que anda 150 km em 2 h tem velocidade média de 75 km/h.</p>
+<h3>Densidade demográfica</h3>
+<div class="formula">densidade = nº de habitantes ÷ área</div>
+<div class="box box-tip"><div class="box-title">Conversões que salvam</div><p>1 km = 1 000 m = 100 000 cm. &nbsp; 1 m = 100 cm.</p></div>`,
+          quiz: ['c12-03', 'c12-04', 'c12-05', 'c12-06']
+        }
+      ]
+    },
+    {
+      title: 'Proporção e propriedade fundamental',
+      sections: [
+        {
+          html: `
+<h2>O que é proporção?</h2>
+<p><b>Proporção</b> é uma <b>igualdade entre duas razões</b>:</p>
+<div class="formula">a/b = c/d</div>
+<p>a e d são os <b>extremos</b>; b e c são os <b>meios</b>. Exemplo: 2/4 = 3/6 (as duas valem 0,5).</p>
+<h3>Propriedade fundamental</h3>
+<div class="formula">a · d = b · c &nbsp;<small>("multiplicação em cruz")</small></div>
+<p>Em toda proporção, o produto dos meios é igual ao produto dos extremos. Isso serve para <b>achar um termo desconhecido</b>.</p>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p><b>x/5 = 12/20</b> → 20 · x = 5 · 12 → 20x = 60 → <b>x = 3</b></p></div>
+<h3>Divisão proporcional</h3>
+<p>Para dividir um valor na razão 2 : 3, pense em <b>partes</b>: 2 + 3 = 5 partes. Divida o total por 5 e distribua.</p>
+<div class="box box-ex"><div class="box-title">Exemplo</div><p>Dividir R$ 100 na razão 2 : 3 → cada parte vale 100 ÷ 5 = 20. Um recebe 2·20 = <b>R$ 40</b> e o outro 3·20 = <b>R$ 60</b>.</p></div>`,
+          quiz: ['c12-07', 'c12-08', 'c12-09', 'c12-10', 'c12-11']
+        }
+      ]
+    },
+    {
+      title: 'Grandezas direta e inversamente proporcionais',
+      sections: [
+        {
+          html: `
+<h2>Grandezas diretamente proporcionais</h2>
+<p>Quando uma <b>aumenta</b>, a outra <b>aumenta na mesma proporção</b> (dobra → dobra; triplica → triplica). A <b>divisão</b> entre elas é constante.</p>
+<table class="tbl"><thead><tr><th>Pães</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>Preço (R$)</td><td>0,50</td><td>1,00</td><td>1,50</td><td>2,00</td></tr></tbody></table>
+<h2>Grandezas inversamente proporcionais</h2>
+<p>Quando uma <b>aumenta</b>, a outra <b>diminui na mesma proporção</b> (dobra → cai pela metade). A <b>multiplicação</b> entre elas é constante.</p>
+<table class="tbl"><thead><tr><th>Velocidade (km/h)</th><th>40</th><th>60</th><th>120</th></tr></thead><tbody><tr><td>Tempo para 120 km (h)</td><td>3</td><td>2</td><td>1</td></tr></tbody></table>
+<div class="box box-warn"><div class="box-title">Nem tudo é proporcional!</div><p>Idade e altura de uma pessoa: as duas aumentam, mas <b>não</b> na mesma proporção. Com 10 anos você não tem o dobro da altura que tinha com 5.</p></div>
+<div class="box box-tip"><div class="box-title">Teste rápido</div><p>Pergunte: "se uma dobrar, a outra dobra (direta) ou cai pela metade (inversa)?"</p></div>`,
+          quiz: ['c12-12', 'c12-13', 'c12-15', 'c12-14', 'c12-16']
+        }
+      ]
+    },
+    {
+      title: 'Regra de três simples e composta',
+      sections: [
+        {
+          html: `
+<h2>Regra de três simples</h2>
+<p>Serve para descobrir um valor quando temos <b>duas grandezas proporcionais</b> e três valores conhecidos.</p>
+<ol class="steps"><li>Monte uma tabela com as grandezas em colunas.</li>
+<li>Descubra se são <b>diretas</b> ou <b>inversas</b>.</li>
+<li><b>Direta:</b> multiplique em cruz. &nbsp;<b>Inversa:</b> multiplique em linha (o produto é constante).</li></ol>
+<div class="box box-ex"><div class="box-title">Exemplo — direta</div>
+<p>3 kg de arroz custam R$ 15. Quanto custam 7 kg?</p>
+<p>3/7 = 15/x → 3x = 105 → <b>x = R$ 35</b></p></div>
+<div class="box box-ex"><div class="box-title">Exemplo — inversa</div>
+<p>4 pedreiros fazem um muro em 6 dias. Em quantos dias 8 pedreiros fazem o mesmo muro?</p>
+<p>Mais pedreiros → menos dias (inversa). 4 · 6 = 8 · x → 24 = 8x → <b>x = 3 dias</b></p></div>`,
+          quiz: ['c12-17', 'c12-18', 'c12-19']
+        },
+        {
+          html: `
+<h2>Regra de três composta</h2>
+<p>Quando há <b>três ou mais grandezas</b>. O método:</p>
+<ol class="steps"><li>Coloque cada grandeza em uma coluna e destaque a coluna do x.</li>
+<li>Compare <b>cada</b> grandeza com a do x, uma de cada vez: direta ou inversa?</li>
+<li>Multiplique o valor conhecido da coluna do x pelas razões de cada grandeza (invertendo as inversas).</li></ol>
+<div class="box box-ex"><div class="box-title">Exemplo resolvido</div>
+<p>2 impressoras imprimem 600 páginas em 3 horas. Quantas páginas 4 impressoras imprimem em 5 horas?</p>
+<ul><li>Mais impressoras → mais páginas (direta): fator 4/2</li>
+<li>Mais horas → mais páginas (direta): fator 5/3</li></ul>
+<p>x = 600 · (4/2) · (5/3) = 600 · 2 · 5/3 = <b>2 000 páginas</b></p></div>
+<div class="box box-tip"><div class="box-title">Truque do "trabalho total"</div><p>Em problemas com pessoas, horas por dia e dias, multiplique tudo para achar o "total de trabalho": 5 pessoas × 8 h × 3 dias = 120 horas de trabalho.</p></div>`,
+          quiz: ['c12-20', 'c12-21', 'c12-22']
+        }
+      ]
+    },
+    {
+      title: 'Porcentagem',
+      sections: [
+        {
+          html: `
+<h2>Porcentagem é uma razão!</h2>
+<p><b>Porcentagem</b> é uma razão com denominador 100. "%" significa "por cem".</p>
+<div class="formula">25% = 25/100 = 0,25</div>
+<h3>Calcular x% de um valor</h3>
+<p>Multiplique: 30% de 200 = 0,30 · 200 = <b>60</b>.</p>
+<h3>Descobrir quantos % é uma parte</h3>
+<p>Divida a parte pelo total e multiplique por 100: 15 de 60 → 15/60 = 0,25 = <b>25%</b>.</p>
+<h3>Aumentos e descontos (fator multiplicativo)</h3>
+<ul><li>Aumento de 20% → multiplique por <b>1,20</b></li>
+<li>Desconto de 20% → multiplique por <b>0,80</b></li></ul>
+<div class="box box-warn"><div class="box-title">Pegadinha famosa</div><p>Aumentar 10% e depois diminuir 10% <b>não</b> volta ao valor inicial! 100 → 110 → 99. Os 10% do desconto são calculados sobre um valor maior.</p></div>`,
+          quiz: ['c12-23', 'c12-24', 'c12-25', 'c12-26']
+        }
+      ]
+    }
+  ],
+
+  questions: [
+    { id: 'c12-01', n: 'Fácil', q: `Qual é a razão entre 12 e 18, na forma mais simples?`, c: '2/3', w: ['3/2', '1/6', '12/30'],
+      e: `12/18. Dividindo os dois por 6: <b>2/3</b>.` },
+    { id: 'c12-02', n: 'Médio', q: `Uma turma tem 25 alunos, dos quais 15 são meninas. Qual é a razão entre o número de meninas e o de <b>meninos</b>?`, c: '3/2', w: ['3/5', '2/3', '5/3'],
+      e: `Meninos = 25 − 15 = 10. Razão meninas/meninos = 15/10 = <b>3/2</b>. (3/5 seria meninas em relação ao total.)` },
+    { id: 'c12-03', n: 'Médio', q: `Em um mapa de escala 1 : 100 000, duas cidades estão a 5 cm uma da outra. Qual é a distância real?`, c: '5 km', w: ['50 km', '0,5 km', '500 km'],
+      e: `5 cm · 100 000 = 500 000 cm. Como 1 km = 100 000 cm: 500 000 ÷ 100 000 = <b>5 km</b>.` },
+    { id: 'c12-04', n: 'Fácil', q: `Um carro percorreu 240 km em 3 horas. Qual foi a velocidade média?`, c: '80 km/h', w: ['72 km/h', '720 km/h', '60 km/h'],
+      e: `v = distância ÷ tempo = 240 ÷ 3 = <b>80 km/h</b>.` },
+    { id: 'c12-05', n: 'Difícil', q: `Num mapa, uma estrada de 30 km reais aparece com 6 cm. Qual é a escala do mapa?`, c: '1 : 500 000', w: ['1 : 5 000', '1 : 50 000', '1 : 5 000 000'],
+      e: `Mesma unidade! 30 km = 3 000 000 cm. Escala = 6 : 3 000 000 = 1 : <b>500 000</b> (dividindo por 6).` },
+    { id: 'c12-06', n: 'Fácil', q: `Uma cidade tem 50 000 habitantes e área de 200 km². Qual é a densidade demográfica?`, c: '250 hab/km²', w: ['25 hab/km²', '2 500 hab/km²', '400 hab/km²'],
+      e: `densidade = 50 000 ÷ 200 = <b>250 hab/km²</b>.` },
+    { id: 'c12-07', n: 'Fácil', q: `Na proporção <b>x/4 = 15/20</b>, qual é o valor de x?`, c: '3', w: ['5', '12', '16'],
+      e: `Multiplicando em cruz: 20x = 4 · 15 = 60 → <b>x = 3</b>.` },
+    { id: 'c12-08', n: 'Médio', q: `Na proporção <b>3/(x + 1) = 6/10</b>, qual é o valor de x?`, c: '4', w: ['5', '3', '20'],
+      e: `6(x + 1) = 3 · 10 → 6x + 6 = 30 → 6x = 24 → <b>x = 4</b>.` },
+    { id: 'c12-09', n: 'Fácil', q: `Qual dos pares de razões forma uma <b>proporção</b>?`, c: '2/5 e 6/15', w: ['2/5 e 5/2', '3/4 e 4/6', '1/3 e 3/6'],
+      e: `2 · 15 = 30 e 5 · 6 = 30. Os produtos cruzados são iguais, então <b>2/5 = 6/15</b>. Nos outros pares os produtos cruzados são diferentes.` },
+    { id: 'c12-10', n: 'Fácil', q: `Uma receita usa 3 ovos para cada 2 xícaras de farinha. Quantos ovos são necessários para 8 xícaras de farinha?`, c: '12', w: ['9', '16', '6'],
+      e: `3/2 = x/8 → 2x = 24 → <b>x = 12 ovos</b>. (8 xícaras é 4 vezes 2, então são 4 vezes 3 ovos.)` },
+    { id: 'c12-11', n: 'Médio', q: `R$ 600,00 serão divididos entre Ana e Beto na razão 2 : 3, respectivamente. Quanto Beto recebe?`, c: 'R$ 360,00', w: ['R$ 240,00', 'R$ 300,00', 'R$ 400,00'],
+      e: `2 + 3 = 5 partes. Cada parte: 600 ÷ 5 = 120. Beto recebe 3 · 120 = <b>R$ 360,00</b> (e Ana, R$ 240,00).` },
+    { id: 'c12-12', n: 'Fácil', q: `Qual par de grandezas é <b>diretamente proporcional</b>?`, c: 'Quantidade de pães comprados e preço total',
+      w: ['Velocidade e tempo de uma viagem fixa', 'Idade e altura de uma pessoa', 'Número de pedreiros e tempo para construir um muro'],
+      e: `Comprando o dobro de pães, você paga o dobro: <b>direta</b>. Velocidade × tempo e pedreiros × tempo são inversas; idade e altura não são proporcionais.` },
+    { id: 'c12-13', n: 'Fácil', q: `Qual par de grandezas é <b>inversamente proporcional</b>?`, c: 'Velocidade e tempo para percorrer a mesma distância',
+      w: ['Quantidade de pães e preço total', 'Litros de gasolina e quilômetros rodados', 'Lado de um quadrado e seu perímetro'],
+      e: `Dobrando a velocidade, o tempo cai pela metade: <b>inversa</b>. As outras opções são diretamente proporcionais.` },
+    { id: 'c12-14', n: 'Médio', q: `A 60 km/h, uma viagem dura 4 horas. Quanto tempo ela dura a 80 km/h?`, c: '3 horas', w: ['5 h 20 min', '2 horas', '3 h 30 min'],
+      e: `Inversa: 60 · 4 = 80 · x → 240 = 80x → <b>x = 3 h</b>.` },
+    { id: 'c12-15', n: 'Fácil', q: `Na tabela, x = 2, 4, 6 corresponde a y = 10, 20, 30. As grandezas x e y são:`, c: 'Diretamente proporcionais', w: ['Inversamente proporcionais', 'Não proporcionais', 'Iguais'],
+      e: `y ÷ x = 5 sempre (10/2 = 20/4 = 30/6 = 5). Divisão constante → <b>diretamente proporcionais</b>.` },
+    { id: 'c12-16', n: 'Médio', q: `6 torneiras iguais enchem um tanque em 10 horas. Em quanto tempo 4 dessas torneiras encheriam o mesmo tanque?`, c: '15 horas', w: ['6 h 40 min', '12 horas', '20 horas'],
+      e: `Menos torneiras → mais tempo (inversa). 6 · 10 = 4 · x → 60 = 4x → <b>x = 15 h</b>.` },
+    { id: 'c12-17', n: 'Fácil', q: `5 kg de feijão custam R$ 30,00. Quanto custam 8 kg?`, c: 'R$ 48,00', w: ['R$ 40,00', 'R$ 54,00', 'R$ 45,00'],
+      e: `Direta: 5/8 = 30/x → 5x = 240 → <b>x = R$ 48,00</b>. (Cada kg custa R$ 6.)` },
+    { id: 'c12-18', n: 'Médio', q: `12 operários constroem uma casa em 20 dias. Em quantos dias 15 operários construiriam a mesma casa?`, c: '16 dias', w: ['25 dias', '18 dias', '15 dias'],
+      e: `Inversa: 12 · 20 = 15 · x → 240 = 15x → <b>x = 16 dias</b>.` },
+    { id: 'c12-19', n: 'Fácil', q: `Um carro faz 12 km com 1 litro de gasolina. Quantos litros ele gasta para rodar 300 km?`, c: '25 L', w: ['36 L', '30 L', '20 L'],
+      e: `Direta: 300 ÷ 12 = <b>25 litros</b>.` },
+    { id: 'c12-20', n: 'Difícil', q: `4 máquinas produzem 200 peças em 5 dias. Quantas peças 6 máquinas iguais produzem em 8 dias?`, c: '480', w: ['320', '300', '600'],
+      e: `Peças é direta com máquinas e com dias: x = 200 · (6/4) · (8/5) = 200 · 1,5 · 1,6 = <b>480 peças</b>.` },
+    { id: 'c12-21', n: 'Estilo ENEM', q: `8 pedreiros, trabalhando 6 horas por dia, constroem um muro em 10 dias. Em quantos dias 10 pedreiros, trabalhando 8 horas por dia, constroem um muro igual?`, c: '6 dias', w: ['12 dias', '8 dias', '7,5 dias'],
+      e: `Trabalho total = 8 · 6 · 10 = 480 horas-pedreiro. Novo cenário: 10 · 8 · x = 480 → 80x = 480 → <b>x = 6 dias</b>.` },
+    { id: 'c12-22', n: 'Estilo ENEM', q: `Na planta de uma casa (escala 1 : 50), uma sala retangular mede 8 cm por 6 cm. Qual é a área real da sala?`, c: '12 m²', w: ['48 m²', '24 m²', '1,2 m²'],
+      e: `Medidas reais: 8 · 50 = 400 cm = 4 m e 6 · 50 = 300 cm = 3 m. Área = 4 · 3 = <b>12 m²</b>.` },
+    { id: 'c12-23', n: 'Fácil', q: `Quanto é 20% de 150?`, c: '30', w: ['20', '3', '300'],
+      e: `20% = 0,20 → 0,20 · 150 = <b>30</b>. (Ou: 10% de 150 = 15, então 20% = 30.)` },
+    { id: 'c12-24', n: 'Médio', q: `Uma camisa custa R$ 80,00 e está com 15% de desconto. Qual é o novo preço?`, c: 'R$ 68,00', w: ['R$ 65,00', 'R$ 12,00', 'R$ 72,00'],
+      e: `Desconto de 15% → paga 85%: 0,85 · 80 = <b>R$ 68,00</b>. (R$ 12,00 é só o valor do desconto.)` },
+    { id: 'c12-25', n: 'Fácil', q: `Em uma turma de 40 alunos, 12 usam óculos. Qual é a porcentagem de alunos que usam óculos?`, c: '30%', w: ['12%', '28%', '40%'],
+      e: `12/40 = 0,30 = <b>30%</b>.` },
+    { id: 'c12-26', n: 'Estilo ENEM', q: `Um produto teve aumento de 10% e, no mês seguinte, desconto de 10%. Em relação ao preço original, o preço final:`, c: 'Ficou 1% menor', w: ['Voltou a ser o mesmo', 'Ficou 1% maior', 'Ficou 10% menor'],
+      e: `Fatores: 1,10 · 0,90 = 0,99. O preço final é 99% do original, ou seja, <b>1% menor</b>. Exemplo: 100 → 110 → 99.` }
+  ]
+});
+
+</script>
+<script>
+/* Desafio Final — 50 questões com assuntos variados (t = assunto) */
+window.FINAL_QUESTIONS = [
+  // ---------- Equações e inequações ----------
+  { id: 'f-01', t: 'Equações', n: 'Fácil', q: `Resolva: <b>4x − 9 = 3x + 2</b>`, c: 'x = 11', w: ['x = −7', 'x = 7', 'x = 1'],
+    e: `4x − 3x = 2 + 9 → <b>x = 11</b>.` },
+  { id: 'f-02', t: 'Equações', n: 'Fácil', q: `Resolva: <b>7 − 2x = 15</b>`, c: 'x = −4', w: ['x = 4', 'x = −11', 'x = 11'],
+    e: `−2x = 15 − 7 → −2x = 8 → x = 8 ÷ (−2) = <b>−4</b>.` },
+  { id: 'f-03', t: 'Equações', n: 'Médio', q: `Resolva: <b>3(x + 2) − 2(x − 1) = 15</b>`, c: 'x = 7', w: ['x = 9', 'x = 11', 'x = 5'],
+    e: `3x + 6 − 2x + 2 = 15 (atenção: −2 · (−1) = +2) → x + 8 = 15 → <b>x = 7</b>.` },
+  { id: 'f-04', t: 'Equações', n: 'Médio', q: `A metade de um número somada com a sua terça parte é 30. Que número é esse?`, c: '36', w: ['30', '60', '18'],
+    e: `x/2 + x/3 = 30. MMC = 6: 3x + 2x = 180 → 5x = 180 → <b>x = 36</b>. (18 + 12 = 30 ✅)` },
+  { id: 'f-05', t: 'Inequações', n: 'Médio', q: `Resolva: <b>5 − x &lt; 2</b>`, c: 'x > 3', w: ['x < 3', 'x > −3', 'x < −3'],
+    e: `−x &lt; −3. Multiplicando por −1, o sinal vira: <b>x &gt; 3</b>.` },
+  { id: 'f-06', t: 'Inequações', n: 'Médio', q: `Quantos números inteiros <b>positivos</b> satisfazem 3x − 2 ≤ 13?`, c: '5', w: ['4', '6', '15'],
+    e: `3x ≤ 15 → x ≤ 5. Inteiros positivos: 1, 2, 3, 4, 5 → <b>5 números</b>.` },
+  { id: 'f-07', t: 'Sistemas', n: 'Médio', q: `Se <b>x + y = 12</b> e <b>2x − y = 9</b>, quanto vale x · y?`, c: '35', w: ['12', '30', '42'],
+    e: `Somando: 3x = 21 → x = 7. Então y = 12 − 7 = 5. x · y = 7 · 5 = <b>35</b>.` },
+  { id: 'f-08', t: 'Sistemas', n: 'Fácil', q: `Resolva: <b>3x + y = 11</b> e <b>x + y = 5</b>`, c: 'x = 3 e y = 2', w: ['x = 2 e y = 3', 'x = 2 e y = 5', 'x = 4 e y = 1'],
+    e: `Subtraindo a 2ª da 1ª: 2x = 6 → x = 3. Então y = 5 − 3 = 2. Resposta: <b>x = 3 e y = 2</b>.` },
+  { id: 'f-09', t: 'Sistemas', n: 'Médio', q: `Num sítio há galinhas e coelhos: são 30 cabeças e 80 patas. Quantos coelhos há?`, c: '10', w: ['20', '15', '25'],
+    e: `g + c = 30 e 2g + 4c = 80. Da 1ª: g = 30 − c → 60 − 2c + 4c = 80 → 2c = 20 → <b>c = 10</b>.` },
+  { id: 'f-10', t: 'Sistemas', n: 'Estilo ENEM', q: `Um show vendeu 50 ingressos: inteiras a R$ 20,00 e meias a R$ 10,00, arrecadando R$ 700,00. Quantas meias-entradas foram vendidas?`, c: '30', w: ['20', '25', '35'],
+    e: `i + m = 50 e 20i + 10m = 700 (÷10: 2i + m = 70). Subtraindo: i = 20. Logo m = <b>30</b>.` },
+  { id: 'f-11', t: 'Equação do 2º grau', n: 'Fácil', q: `Resolva: <b>x² = 81</b>`, c: 'x = 9 ou x = −9', w: ['Apenas x = 9', 'x = 40,5', 'x = 81 ou x = −81'],
+    e: `x = ±√81 → <b>x = 9 ou x = −9</b>.` },
+  { id: 'f-12', t: 'Equação do 2º grau', n: 'Médio', q: `Resolva: <b>x² − 7x + 12 = 0</b>`, c: 'x = 3 ou x = 4', w: ['x = −3 ou x = −4', 'x = 2 ou x = 6', 'x = 1 ou x = 12'],
+    e: `Δ = 49 − 48 = 1 → x = (7 ± 1)/2 → <b>4 ou 3</b>. (Soma 7, produto 12 ✅)` },
+  { id: 'f-13', t: 'Equação do 2º grau', n: 'Fácil', q: `Resolva: <b>3x² − 12 = 0</b>`, c: 'x = 2 ou x = −2', w: ['x = 4 ou x = −4', 'Apenas x = 2', 'x = 12 ou x = −12'],
+    e: `3x² = 12 → x² = 4 → <b>x = ±2</b>.` },
+  { id: 'f-14', t: 'Equação do 2º grau', n: 'Médio', q: `Quantas raízes reais <b>distintas</b> tem a equação x² − 6x + 9 = 0?`, c: 'Uma (as duas raízes são iguais)', w: ['Duas', 'Nenhuma', 'Três'],
+    e: `Δ = 36 − 36 = 0 → raiz dupla, x = 3. Só existe <b>um</b> valor.` },
+  { id: 'f-15', t: 'Equação do 2º grau', n: 'Difícil', q: `Qual é o <b>produto</b> das raízes de x² − 3x − 10 = 0?`, c: '−10', w: ['10', '3', '−3'],
+    e: `Produto = c/a = −10/1 = <b>−10</b>. (As raízes são 5 e −2: 5 · (−2) = −10.)` },
+  { id: 'f-16', t: 'Equação do 2º grau', n: 'Fácil', q: `Um quadrado tem área de 64 m². Qual é o seu perímetro?`, c: '32 m', w: ['16 m', '8 m', '256 m'],
+    e: `x² = 64 → x = 8 m (medida positiva). Perímetro = 4 · 8 = <b>32 m</b>.` },
+  { id: 'f-17', t: 'Equação do 2º grau', n: 'Médio', q: `O quadrado de um número é igual ao seu triplo. Sabendo que o número não é zero, qual é ele?`, c: '3', w: ['9', '1', '6'],
+    e: `x² = 3x → x² − 3x = 0 → x(x − 3) = 0 → x = 0 ou x = 3. Como não é zero: <b>3</b>.` },
+  { id: 'f-18', t: 'Equação do 2º grau', n: 'Estilo ENEM', q: `Um terreno retangular tem 10 m a mais de comprimento que de largura e área de 200 m². Qual é a largura?`, c: '10 m', w: ['20 m', '15 m', '8 m'],
+    e: `x(x + 10) = 200 → x² + 10x − 200 = 0. Δ = 100 + 800 = 900 → x = (−10 ± 30)/2 → x = 10 (o −20 não serve). Largura <b>10 m</b>.` },
+
+  // ---------- Formas circulares ----------
+  { id: 'f-19', t: 'Formas circulares', n: 'Fácil', q: `Qual é o comprimento de uma circunferência de raio 6 cm? (π = 3,14)`, c: '37,68 cm', w: ['18,84 cm', '113,04 cm', '75,36 cm'],
+    e: `C = 2 · 3,14 · 6 = <b>37,68 cm</b>.` },
+  { id: 'f-20', t: 'Formas circulares', n: 'Fácil', q: `Qual é a área de um círculo de diâmetro 10 cm? (π = 3,14)`, c: '78,5 cm²', w: ['314 cm²', '31,4 cm²', '15,7 cm²'],
+    e: `r = 5 cm → A = 3,14 · 25 = <b>78,5 cm²</b>.` },
+  { id: 'f-21', t: 'Formas circulares', n: 'Médio', q: `Uma circunferência tem 31,4 m de comprimento. Qual é o seu diâmetro? (π = 3,14)`, c: '10 m', w: ['5 m', '20 m', '3,14 m'],
+    e: `C = π · d → 31,4 = 3,14 · d → <b>d = 10 m</b>.` },
+  { id: 'f-22', t: 'Formas circulares', n: 'Fácil', q: `Uma moeda de raio 1 cm rola dando uma volta completa. Quanto ela anda? (π = 3,14)`, c: '6,28 cm', w: ['3,14 cm', '1 cm', '12,56 cm'],
+    e: `Uma volta = comprimento: C = 2 · 3,14 · 1 = <b>6,28 cm</b>.` },
+  { id: 'f-23', t: 'Formas circulares', n: 'Médio', q: `Se o raio de uma circunferência triplicar, o seu comprimento:`, c: 'Triplica', w: ['Fica 9 vezes maior', 'Fica 6 vezes maior', 'Não muda'],
+    e: `C = 2πr é diretamente proporcional ao raio: raio × 3 → comprimento × 3. (A área é que ficaria 9 vezes maior.)` },
+  { id: 'f-24', t: 'Formas circulares', n: 'Médio', q: `Se o raio de um círculo triplicar, a sua área:`, c: 'Fica 9 vezes maior', w: ['Triplica', 'Fica 6 vezes maior', 'Fica 27 vezes maior'],
+    e: `A = π · (3r)² = π · 9r² → <b>9 vezes maior</b>.` },
+  { id: 'f-25', t: 'Formas circulares', n: 'Fácil', q: `Um ângulo central mede 120°. Quanto mede o ângulo inscrito que enxerga o mesmo arco?`, c: '60°', w: ['120°', '240°', '30°'],
+    e: `Inscrito = central ÷ 2 = <b>60°</b>.` },
+  { id: 'f-26', t: 'Formas circulares', n: 'Médio', q: `Um triângulo está inscrito numa circunferência e um de seus lados é um diâmetro. Esse triângulo é:`, c: 'Retângulo', w: ['Equilátero', 'Obtusângulo', 'Sempre isósceles'],
+    e: `O ângulo oposto ao diâmetro é inscrito em uma semicircunferência e mede 90°. Logo, o triângulo é <b>retângulo</b>.` },
+  { id: 'f-27', t: 'Formas circulares', n: 'Fácil', q: `Uma circunferência tem raio 5 cm, e uma reta está a 8 cm do centro. A reta é:`, c: 'Externa', w: ['Secante', 'Tangente', 'Passa pelo centro'],
+    e: `d = 8 &gt; r = 5 → a reta não toca a circunferência: <b>externa</b>.` },
+  { id: 'f-28', t: 'Formas circulares', n: 'Médio', q: `Calcule a área da coroa circular entre círculos concêntricos de raios 2 m e 4 m. (π = 3)`, c: '36 m²', w: ['12 m²', '48 m²', '24 m²'],
+    e: `A = π(R² − r²) = 3 · (16 − 4) = 3 · 12 = <b>36 m²</b>.` },
+  { id: 'f-29', t: 'Formas circulares', n: 'Médio', q: `O ponteiro dos minutos de um relógio mede 10 cm. Quantos centímetros a ponta dele percorre em 1 hora? (π = 3,14)`, c: '62,8 cm', w: ['31,4 cm', '314 cm', '15,7 cm'],
+    e: `Em 1 hora o ponteiro dá 1 volta completa: C = 2 · 3,14 · 10 = <b>62,8 cm</b>.` },
+  { id: 'f-30', t: 'Formas circulares', n: 'Estilo ENEM', q: `Um jardim circular de 8 m de diâmetro será coberto com grama que custa R$ 10,00 o m². Qual será o gasto? (π = 3)`, c: 'R$ 480,00', w: ['R$ 240,00', 'R$ 1 920,00', 'R$ 960,00'],
+    e: `r = 4 m → A = 3 · 16 = 48 m². Custo = 48 · 10 = <b>R$ 480,00</b>. (Usar 8 como raio dá R$ 1 920 — pegadinha.)` },
+
+  // ---------- Proporção ----------
+  { id: 'f-31', t: 'Proporção', n: 'Fácil', q: `A razão 0,75 escrita como fração irredutível é:`, c: '3/4', w: ['7/5', '75/10', '4/3'],
+    e: `0,75 = 75/100. Dividindo por 25: <b>3/4</b>.` },
+  { id: 'f-32', t: 'Proporção', n: 'Médio', q: `Numa planta de escala 1 : 200, uma parede mede 5 cm. Qual é o comprimento real?`, c: '10 m', w: ['1 m', '100 m', '2,5 m'],
+    e: `5 · 200 = 1 000 cm = <b>10 m</b>.` },
+  { id: 'f-33', t: 'Proporção', n: 'Médio', q: `Se a/b = 3/5 e a + b = 40, quanto vale a?`, c: '15', w: ['25', '24', '8'],
+    e: `3 + 5 = 8 partes. Cada parte = 40 ÷ 8 = 5. a = 3 · 5 = <b>15</b> (e b = 25).` },
+  { id: 'f-34', t: 'Proporção', n: 'Fácil', q: `Na proporção x/6 = 10/15, quanto vale x?`, c: '4', w: ['9', '25', '2,5'],
+    e: `15x = 60 → <b>x = 4</b>.` },
+  { id: 'f-35', t: 'Proporção', n: 'Fácil', q: `3 cadernos custam R$ 21,00. Quanto custam 7 cadernos iguais?`, c: 'R$ 49,00', w: ['R$ 42,00', 'R$ 56,00', 'R$ 35,00'],
+    e: `Cada caderno: 21 ÷ 3 = R$ 7. Sete cadernos: 7 · 7 = <b>R$ 49,00</b>.` },
+  { id: 'f-36', t: 'Proporção', n: 'Médio', q: `4 pintores pintam um prédio em 9 dias. Em quantos dias 6 pintores pintariam o mesmo prédio?`, c: '6 dias', w: ['13,5 dias', '8 dias', '4 dias'],
+    e: `Inversa: 4 · 9 = 6 · x → 36 = 6x → <b>x = 6 dias</b>.` },
+  { id: 'f-37', t: 'Proporção', n: 'Médio', q: `Uma torneira com vazão de 15 L/min enche uma caixa em 40 min. Com vazão de 20 L/min, quanto tempo leva?`, c: '30 min', w: ['53 min', '35 min', '25 min'],
+    e: `Volume = 15 · 40 = 600 L. Tempo = 600 ÷ 20 = <b>30 min</b>.` },
+  { id: 'f-38', t: 'Proporção', n: 'Difícil', q: `5 costureiras fazem 60 camisas em 4 dias. Quantas camisas 10 costureiras fazem em 6 dias, no mesmo ritmo?`, c: '180', w: ['120', '90', '240'],
+    e: `Direta com costureiras e com dias: x = 60 · (10/5) · (6/4) = 60 · 2 · 1,5 = <b>180</b>.` },
+  { id: 'f-39', t: 'Porcentagem', n: 'Fácil', q: `Quanto é 35% de 200?`, c: '70', w: ['35', '65', '135'],
+    e: `0,35 · 200 = <b>70</b>.` },
+  { id: 'f-40', t: 'Porcentagem', n: 'Médio', q: `Um produto passou de R$ 50,00 para R$ 60,00. De quantos por cento foi o aumento?`, c: '20%', w: ['10%', '16,7%', '25%'],
+    e: `Aumento = 10. Em relação ao preço <b>antigo</b>: 10/50 = 0,20 = <b>20%</b>.` },
+  { id: 'f-41', t: 'Porcentagem', n: 'Fácil', q: `Um celular custa R$ 1 200,00 e tem 10% de desconto à vista. Qual é o preço à vista?`, c: 'R$ 1 080,00', w: ['R$ 1 100,00', 'R$ 1 190,00', 'R$ 120,00'],
+    e: `0,90 · 1 200 = <b>R$ 1 080,00</b>.` },
+  { id: 'f-42', t: 'Proporção', n: 'Estilo ENEM', q: `Uma herança de R$ 9 000,00 será dividida entre 3 irmãos em partes proporcionais às idades 2, 3 e 4 anos. Quanto recebe o mais novo?`, c: 'R$ 2 000,00', w: ['R$ 3 000,00', 'R$ 4 000,00', 'R$ 1 800,00'],
+    e: `2 + 3 + 4 = 9 partes → cada parte = R$ 1 000. O mais novo (2 partes) recebe <b>R$ 2 000,00</b>.` },
+  { id: 'f-43', t: 'Proporção', n: 'Estilo ENEM', q: `Uma receita de bolo para 6 pessoas usa 300 g de farinha. Quantos gramas são necessários para 15 pessoas?`, c: '750 g', w: ['600 g', '900 g', '450 g'],
+    e: `Por pessoa: 300 ÷ 6 = 50 g. Para 15: 15 · 50 = <b>750 g</b>.` },
+  { id: 'f-44', t: 'Proporção', n: 'Estilo ENEM', q: `Uma viagem de 360 km é feita a 90 km/h. Se a velocidade fosse 120 km/h, quanto tempo a menos levaria?`, c: '1 hora', w: ['30 minutos', '2 horas', '1 h 30 min'],
+    e: `A 90 km/h: 360 ÷ 90 = 4 h. A 120 km/h: 360 ÷ 120 = 3 h. Diferença: <b>1 hora</b>.` },
+  { id: 'f-45', t: 'Proporção', n: 'Médio', q: `Um carro gasta 8 L de combustível para rodar 96 km. Com o tanque de 45 L cheio, quantos km ele roda?`, c: '540 km', w: ['360 km', '480 km', '600 km'],
+    e: `Rendimento: 96 ÷ 8 = 12 km/L. Com 45 L: 45 · 12 = <b>540 km</b>.` },
+
+  // ---------- Misturando assuntos ----------
+  { id: 'f-46', t: 'Equações + Proporção', n: 'Médio', q: `A razão entre as idades de Ana e Bia é 3/4, e a soma das idades é 28 anos. Qual é a idade de Bia?`, c: '16 anos', w: ['12 anos', '21 anos', '14 anos'],
+    e: `Ana = 3k e Bia = 4k → 7k = 28 → k = 4. Bia = 4 · 4 = <b>16 anos</b>.` },
+  { id: 'f-47', t: 'Inequações', n: 'Estilo ENEM', q: `Um táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por km. Com R$ 40,00, qual é o maior número de km inteiros que se pode rodar?`, c: '14 km', w: ['16 km', '18 km', '15 km'],
+    e: `5 + 2,5x ≤ 40 → 2,5x ≤ 35 → <b>x ≤ 14</b>.` },
+  { id: 'f-48', t: 'Sistemas', n: 'Estilo ENEM', q: `Numa prova de 20 questões, cada acerto vale +5 pontos e cada erro vale −2. Um aluno respondeu todas e fez 58 pontos. Quantas acertou?`, c: '14', w: ['12', '16', '15'],
+    e: `a + e = 20 e 5a − 2e = 58. Com e = 20 − a: 5a − 40 + 2a = 58 → 7a = 98 → <b>a = 14</b>.` },
+  { id: 'f-49', t: 'Formas circulares + Proporção', n: 'Difícil', q: `Duas engrenagens estão encaixadas: A tem 30 dentes e B tem 10 dentes. Quando A dá 5 voltas, quantas voltas B dá?`, c: '15', w: ['5', '3', '45'],
+    e: `Os dentes que passam são iguais nas duas: 30 · 5 = 150 dentes. B: 150 ÷ 10 = <b>15 voltas</b>. (Inversa: engrenagem menor gira mais.)` },
+  { id: 'f-50', t: 'Formas circulares', n: 'Estilo ENEM', q: `Uma roda-gigante tem 40 m de diâmetro. Quantos metros uma cadeira percorre em 2 voltas completas? (π = 3,14)`, c: '251,2 m', w: ['125,6 m', '502,4 m', '80 m'],
+    e: `Uma volta: C = π · d = 3,14 · 40 = 125,6 m. Duas voltas: <b>251,2 m</b>.` }
+];
+
+</script>
+<script>
+/* MateQuest — app principal (SPA com rotas por hash, sem dependências) */
+(function () {
+  'use strict';
+
+  const CHAPTERS = window.CHAPTERS || [];
+  const FINAL = window.FINAL_QUESTIONS || [];
+  const app = document.getElementById('app');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= Estado (salvo no navegador) ================= */
+  const STORE_KEY = 'matequest:v1';
+  const state = { name: '', xp: 0, solved: {}, lessons: {}, sims: [] };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) Object.assign(state, JSON.parse(raw));
+  } catch (e) { /* armazenamento indisponível: segue sem salvar */ }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignora */ }
+  }
+
+  /* ================= Índice de questões ================= */
+  const QMAP = {};
+  CHAPTERS.forEach(ch => ch.questions.forEach(q => { q.chapter = ch.id; QMAP[q.id] = q; }));
+  FINAL.forEach(q => { q.chapter = 'final'; QMAP[q.id] = q; });
+  const chapterById = id => CHAPTERS.find(c => c.id === id);
+  const ALL_CHAPTER_QS = CHAPTERS.flatMap(c => c.questions);
+
+  /* ================= Utilidades ================= */
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const level = xp => Math.floor(xp / 100) + 1;
+  const solvedCount = list => list.filter(q => state.solved[q.id]).length;
+  const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const LETTERS = 'ABCDE';
+
+  /* ================= Mensagens ================= */
+  const PRAISE = [
+    'Mandou muito bem! 🎉', 'Acertou em cheio! 🎯', 'Isso aí! Cérebro afiado! 🧠',
+    'Perfeito! Você está voando! 🚀', 'Show de bola! Continue assim! ⭐', 'Arrasou! 💪',
+    'Que orgulho! Resposta certinha! 🏅', 'Uau! Matemática é com você mesmo! ✨'
+  ];
+  const PRAISE_RETRY = [
+    'Agora sim! Viu como você consegue? 🎉', 'Isso! Aprendeu com o erro! 🌱🎯',
+    'Boa! Errar e corrigir é o que os craques fazem! 💪'
+  ];
+  const MOTIVATION = [
+    'Errar faz parte de aprender! Leia a explicação com calma e tente de novo. 💪',
+    'Quase lá! Todo grande matemático já errou muitas vezes antes de acertar. 🌱',
+    'Respira fundo! Entenda o passo a passo abaixo e tente outra vez. Você consegue! 🚀',
+    'Não desista! Cada erro te deixa mais perto do acerto. ✨',
+    'Tudo bem errar! O importante é entender o porquê. Bora de novo? 🔁'
+  ];
+  function withName(msg) {
+    if (!state.name) return msg;
+    return msg.replace(/([!.?])/, `, ${esc(state.name)}$1`);
+  }
+
+  /* ================= XP, toast e animações ================= */
+  function updateXP() {
+    const el = document.getElementById('xpPill');
+    if (el) el.innerHTML = `<span aria-hidden="true">⭐</span> Nível ${level(state.xp)} <span class="sep" aria-hidden="true">·</span> ${state.xp} XP`;
+  }
+  function addXP(amount) {
+    const before = level(state.xp);
+    state.xp += amount;
+    save();
+    updateXP();
+    const pill = document.getElementById('xpPill');
+    if (pill && !reduceMotion) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+    if (level(state.xp) > before) {
+      setTimeout(() => { toast(`🆙 Subiu para o nível ${level(state.xp)}!`); bigCelebrate(); }, 600);
+    }
+  }
+  function registerSolve(id, firstTry) {
+    if (state.solved[id]) return 0;
+    state.solved[id] = firstTry ? 1 : 2;
+    const gained = firstTry ? 10 : 5;
+    addXP(gained);
+    return gained;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Confete em canvas (sem bibliotecas)
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let parts = [];
+  let running = false;
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  const COLORS = ['#5B4BDB', '#0E9F9E', '#E07A10', '#E0457B', '#22C55E', '#FACC15', '#38BDF8'];
+  function confetti(x, y, count = 70, spread = 1) {
+    if (reduceMotion) return;
+    for (let i = 0; i < count; i++) {
+      parts.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 11 * spread,
+        vy: -Math.random() * 10 * spread - 3,
+        g: 0.22 + Math.random() * 0.1,
+        s: 6 + Math.random() * 6,
+        r: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: pick(COLORS),
+        life: 0,
+        round: Math.random() < 0.4
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(p => {
+      p.vy += p.g; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, 1 - p.life / 170);
+      ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.6, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    });
+    parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 170);
+    if (parts.length) requestAnimationFrame(tick);
+    else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function popEmoji(rect, emoji) {
+    if (reduceMotion) return;
+    const s = document.createElement('span');
+    s.className = 'pop-emoji';
+    s.textContent = emoji;
+    s.style.left = `${rect.left + rect.width / 2}px`;
+    s.style.top = `${rect.top}px`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+  function celebrate(el) {
+    const r = el.getBoundingClientRect();
+    confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+    popEmoji(r, pick(['🎉', '⭐', '🏆', '🤩', '💯', '🚀']));
+  }
+  function bigCelebrate() {
+    confetti(innerWidth * 0.15, innerHeight * 0.7, 110, 1.4);
+    confetti(innerWidth * 0.85, innerHeight * 0.7, 110, 1.4);
+    setTimeout(() => confetti(innerWidth / 2, innerHeight * 0.45, 160, 1.7), 280);
+  }
+
+  /* ================= Cartão de questão (modo treino) =================
+   * Acertou: confete + elogio + explicação + XP.
+   * Errou: tremida + mensagem de motivação + explicação + botão "Tentar de novo".
+   */
+  function questionCard(q, { number, onSolved } = {}) {
+    const el = document.createElement('article');
+    let attempts = 0;
+
+    function paint() {
+      el.className = 'qcard';
+      const options = shuffle([q.c, ...q.w]);
+      el.innerHTML = `
+        <div class="qhead">
+          <span class="qnum">${number ? `Questão ${number}` : 'Questão'}</span>
+          ${q.t ? `<span class="tag">${q.t}</span>` : ''}
+          <span class="lvl lvl-${slug(q.n)}">${q.n}</span>
+          ${state.solved[q.id] ? '<span class="solved-tag" title="Você já resolveu esta">✔ resolvida</span>' : ''}
+        </div>
+        <div class="qtext">${q.q}</div>
+        ${attempts > 0 ? '<p class="retry-note">🔁 Nova tentativa — as alternativas foram embaralhadas.</p>' : ''}
+        <div class="options" role="group" aria-label="Alternativas">
+          ${options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="letter">${LETTERS[i]}</span><span class="otext">${o}</span></button>`).join('')}
+        </div>
+        <div class="feedback" aria-live="polite"></div>`;
+      el.querySelectorAll('.opt').forEach(btn =>
+        btn.addEventListener('click', () => answer(btn, options[+btn.dataset.i])));
+    }
+
+    function answer(btn, value) {
+      el.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+      const fb = $('.feedback', el);
+      if (value === q.c) {
+        const firstTry = attempts === 0;
+        btn.classList.add('correct');
+        el.classList.add('is-correct');
+        const gained = registerSolve(q.id, firstTry);
+        fb.innerHTML = `
+          <div class="fb fb-ok">
+            <div class="fb-title">${withName(firstTry ? pick(PRAISE) : pick(PRAISE_RETRY))}</div>
+            ${gained ? `<span class="xp-gain">+${gained} XP</span>` : ''}
+            <div class="exp"><b>Por que está certo:</b> ${q.e}</div>
+          </div>`;
+        celebrate(btn);
+        if (onSolved) onSolved(q, firstTry);
+      } else {
+        attempts++;
+        btn.classList.add('wrong');
+        el.classList.add('is-wrong');
+        if (!reduceMotion) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 500); }
+        fb.innerHTML = `
+          <div class="fb fb-bad">
+            <div class="fb-title">${withName(pick(MOTIVATION))}</div>
+            <div class="exp"><b>Veja como resolver:</b> ${q.e}</div>
+            <p class="fb-hint">Leu a explicação? Agora tente responder de novo — sem olhar a resposta! 😉</p>
+            <button type="button" class="btn btn-primary retry">🔁 Tentar de novo</button>
+          </div>`;
+        $('.retry', fb).addEventListener('click', () => {
+          paint();
+          const first = $('.opt', el);
+          if (first) first.focus();
+        });
+      }
+    }
+
+    paint();
+    return el;
+  }
+
+  /* ================= Componentes de layout ================= */
+  function chapterCard(ch) {
+    const n = ch.questions.length;
+    const d = solvedCount(ch.questions);
+    const pct = Math.round((d / n) * 100);
+    return `
+      <a class="chapter-card" href="#/cap/${ch.id}" style="--c:${ch.color}">
+        <div class="cc-top"><span class="cc-icon" aria-hidden="true">${ch.icon}</span><span class="cc-num">Capítulo ${ch.num}</span></div>
+        <h3>${ch.title}</h3>
+        <p>${ch.description}</p>
+        <div class="cc-meta">${ch.lessons.length} aulas · ${n} questões</div>
+        <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do capítulo ${ch.num}"><span style="width:${pct}%"></span></div>
+        <div class="cc-pct">${pct}% concluído</div>
+      </a>`;
+  }
+
+  /* ================= Telas ================= */
+  function home() {
+    const total = ALL_CHAPTER_QS.length + FINAL.length;
+    const done = Object.keys(state.solved).filter(id => QMAP[id]).length;
+    app.innerHTML = `
+      <section class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">Matemática · 8º ano</span>
+          <h1>${state.name ? `Bora estudar, ${esc(state.name)}! 🚀` : 'Aprenda matemática no seu ritmo 🚀'}</h1>
+          <p>Leia a explicação, resolva os exercícios, ganhe XP e teste o que aprendeu nos simulados. Cada acerto conta — e cada erro ensina!</p>
+          ${state.name ? '' : `
+          <form class="name-form" id="nameForm">
+            <label for="nameInput">Como você quer ser chamado?</label>
+            <div class="row">
+              <input id="nameInput" maxlength="20" placeholder="Seu nome" autocomplete="given-name" required>
+              <button class="btn btn-primary" type="submit">Começar</button>
+            </div>
+          </form>`}
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>${level(state.xp)}</b><span>Nível</span></div>
+          <div class="stat"><b>${state.xp}</b><span>XP</span></div>
+          <div class="stat"><b>${done}<small>/${total}</small></b><span>Questões resolvidas</span></div>
+        </div>
+      </section>
+
+      <div class="how">
+        <div><span class="how-ic" aria-hidden="true">📘</span><span><b>1. Leia</b> a explicação</span></div>
+        <div><span class="how-ic" aria-hidden="true">✏️</span><span><b>2. Pratique</b> logo em seguida</span></div>
+        <div><span class="how-ic" aria-hidden="true">📝</span><span><b>3. Faça</b> o simulado</span></div>
+        <div><span class="how-ic" aria-hidden="true">🔥</span><span><b>4. Encare</b> o Desafio 50</span></div>
+      </div>
+
+      <h2 class="section-title">📚 Apostila</h2>
+      <div class="grid chapters">${CHAPTERS.map(chapterCard).join('')}</div>
+
+      <h2 class="section-title">🏆 Treinos e provas</h2>
+      <div class="grid tiles">
+        <a class="tile" href="#/exercicios" style="--c:#5B4BDB">
+          <span class="tile-icon" aria-hidden="true">✏️</span><h3>Banco de exercícios</h3>
+          <p>Todas as ${ALL_CHAPTER_QS.length} questões dos capítulos, uma por vez.</p></a>
+        <a class="tile" href="#/simulados" style="--c:#0E9F9E">
+          <span class="tile-icon" aria-hidden="true">📝</span><h3>Simulados</h3>
+          <p>Provas com cronômetro e nota no final. Treine como se fosse prova de verdade.</p></a>
+        <a class="tile" href="#/desafio" style="--c:#E0457B">
+          <span class="tile-icon" aria-hidden="true">🔥</span><h3>Desafio Final — 50 questões</h3>
+          <p>Assuntos misturados, do básico ao estilo ENEM. ${solvedCount(FINAL)}/50 resolvidas.</p></a>
+      </div>`;
+
+    const form = $('#nameForm');
+    if (form) form.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('#nameInput').value.trim().slice(0, 20);
+      if (!v) return;
+      state.name = v;
+      save();
+      home();
+      toast(`Bem-vindo(a), ${v}! 👋`);
+    });
+  }
+
+  function chapterView(id) {
+    const ch = chapterById(id);
+    if (!ch) return notFound();
+    const n = ch.questions.length;
+    const d = solvedCount(ch.questions);
+    app.innerHTML = `
+      <section class="page" style="--c:${ch.color}">
+        <nav class="crumbs" aria-label="Você está em"><a href="#/">Apostila</a> <span>›</span> Capítulo ${ch.num}</nav>
+        <header class="chapter-hero">
+          <span class="cc-icon big" aria-hidden="true">${ch.icon}</span>
+          <div>
+            <span class="eyebrow">Capítulo ${ch.num}</span>
+            <h1>${ch.title}</h1>
+            <p>${ch.description}</p>
+            <div class="progress light"><span style="width:${Math.round((d / n) * 100)}%"></span></div>
+            <small>${d} de ${n} questões resolvidas</small>
+          </div>
+        </header>
+        <h2 class="section-title">Aulas</h2>
+        <ol class="lesson-list">
+          ${ch.lessons.map((L, i) => {
+            const ids = L.sections.flatMap(s => s.quiz || []);
+            const ok = ids.length && ids.every(qid => state.solved[qid]);
+            const seen = state.lessons[`${ch.id}-${i}`];
+            return `<li><a class="lesson-row ${ok ? 'done' : ''}" href="#/aula/${ch.id}/${i}">
+              <span class="ln">${ok ? '✔' : i + 1}</span>
+              <span class="lr-text"><b>${L.title}</b><small>${ids.length} exercício(s) · ${ok ? 'concluída' : seen ? 'em andamento' : 'não iniciada'}</small></span>
+              <span class="arrow" aria-hidden="true">→</span></a></li>`;
+          }).join('')}
+        </ol>
+        <div class="grid tiles two">
+          <a class="tile" href="#/exercicios/${ch.id}" style="--c:${ch.color}"><span class="tile-icon" aria-hidden="true">✏️</span><h3>Exercícios do capítulo</h3><p>${n} questões, uma de cada vez.</p></a>
+          <a class="tile" href="#/simulado/${ch.id}" style="--c:${ch.color}"><span class="tile-icon" aria-hidden="true">📝</span><h3>Simulado do capítulo</h3><p>10 questões sorteadas, com cronômetro e nota.</p></a>
+        </div>
+      </section>`;
+  }
+
+  function lessonView(id, i) {
+    const ch = chapterById(id);
+    const L = ch && ch.lessons[i];
+    if (!L) return notFound();
+    const last = i === ch.lessons.length - 1;
+    app.innerHTML = `
+      <section class="page lesson" style="--c:${ch.color}">
+        <nav class="crumbs" aria-label="Você está em"><a href="#/">Apostila</a> <span>›</span> <a href="#/cap/${ch.id}">Cap. ${ch.num}</a> <span>›</span> Aula ${i + 1}</nav>
+        <header class="page-head">
+          <span class="eyebrow">Capítulo ${ch.num} · Aula ${i + 1} de ${ch.lessons.length}</span>
+          <h1>${L.title}</h1>
+        </header>
+        <div id="lessonBody"></div>
+        <div class="lesson-nav">
+          ${i > 0 ? `<a class="btn btn-ghost" href="#/aula/${id}/${i - 1}">← Aula anterior</a>` : `<a class="btn btn-ghost" href="#/cap/${id}">← Capítulo</a>`}
+          ${!last ? `<a class="btn btn-primary" href="#/aula/${id}/${i + 1}">Próxima aula →</a>`
+                  : `<a class="btn btn-primary" href="#/simulado/${id}">Fazer o simulado do capítulo 📝</a>`}
+        </div>
+      </section>`;
+    const body = $('#lessonBody');
+    let qn = 0;
+    L.sections.forEach((s, si) => {
+      const ex = document.createElement('div');
+      ex.className = 'explain';
+      ex.innerHTML = `<div class="step-label">📘 Explicação ${L.sections.length > 1 ? si + 1 : ''}</div><div class="prose">${s.html}</div>`;
+      body.appendChild(ex);
+      if (s.quiz && s.quiz.length) {
+        const qb = document.createElement('div');
+        qb.className = 'quiz-block';
+        qb.innerHTML = `<div class="step-label practice">✏️ Agora é sua vez! <small>${s.quiz.length} exercício(s)</small></div>`;
+        s.quiz.forEach(qid => { if (QMAP[qid]) qb.appendChild(questionCard(QMAP[qid], { number: ++qn })); });
+        body.appendChild(qb);
+      }
+    });
+    state.lessons[`${id}-${i}`] = 1;
+    save();
+  }
+
+  function exercisesHub() {
+    app.innerHTML = `
+      <section class="page">
+        <header class="page-head"><span class="eyebrow">Treino</span><h1>✏️ Banco de exercícios</h1>
+        <p>Escolha um capítulo. Se errar, leia a explicação e tente de novo — acertando na 1ª tentativa você ganha <b>10 XP</b>, na 2ª em diante, <b>5 XP</b>.</p></header>
+        <div class="grid chapters">
+          ${CHAPTERS.map(ch => `
+            <a class="chapter-card" href="#/exercicios/${ch.id}" style="--c:${ch.color}">
+              <div class="cc-top"><span class="cc-icon" aria-hidden="true">${ch.icon}</span><span class="cc-num">Capítulo ${ch.num}</span></div>
+              <h3>${ch.title}</h3>
+              <div class="cc-meta">${solvedCount(ch.questions)}/${ch.questions.length} resolvidas</div>
+              <div class="progress"><span style="width:${Math.round(solvedCount(ch.questions) / ch.questions.length * 100)}%"></span></div>
+            </a>`).join('')}
+          <a class="chapter-card" href="#/desafio" style="--c:#E0457B">
+            <div class="cc-top"><span class="cc-icon" aria-hidden="true">🔥</span><span class="cc-num">Revisão geral</span></div>
+            <h3>Desafio Final — 50 questões</h3>
+            <div class="cc-meta">${solvedCount(FINAL)}/50 resolvidas</div>
+            <div class="progress"><span style="width:${Math.round(solvedCount(FINAL) / 50 * 100)}%"></span></div>
+          </a>
+        </div>
+      </section>`;
+  }
+
+  function practiceView({ title, subtitle, questions, color, back, backLabel = '← Voltar' }) {
+    let idx = 0;
+    app.innerHTML = `
+      <section class="page" style="--c:${color}">
+        <a class="back" href="${back}">${backLabel}</a>
+        <header class="page-head"><h1>${title}</h1><p>${subtitle}</p></header>
+        <div class="session-top">
+          <div class="progress big"><span id="pbar"></span></div>
+          <span id="pcount" class="pcount"></span>
+        </div>
+        <div class="chips" id="chips" aria-label="Navegar entre questões"></div>
+        <div id="slot"></div>
+        <div class="session-nav" id="snav">
+          <button type="button" class="btn btn-ghost" id="prev">← Anterior</button>
+          <button type="button" class="btn btn-primary" id="next">Próxima →</button>
+        </div>
+      </section>`;
+    const chips = $('#chips');
+    const slot = $('#slot');
+    chips.innerHTML = questions.map((q, i) => `<button type="button" class="chip" data-i="${i}" aria-label="Ir para a questão ${i + 1}">${i + 1}</button>`).join('');
+    chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) show(+b.dataset.i); });
+    $('#prev').addEventListener('click', () => show(idx - 1));
+    $('#next').addEventListener('click', () => (idx < questions.length - 1 ? show(idx + 1) : finish()));
+
+    function refresh() {
+      const d = solvedCount(questions);
+      $('#pbar').style.width = `${(d / questions.length) * 100}%`;
+      $('#pcount').textContent = `${d}/${questions.length} resolvidas`;
+      chips.querySelectorAll('.chip').forEach((c, i) => {
+        c.classList.toggle('done', !!state.solved[questions[i].id]);
+        c.classList.toggle('current', i === idx);
+        if (i === idx) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+      });
+      $('#prev').disabled = idx === 0;
+      $('#next').textContent = idx < questions.length - 1 ? 'Próxima →' : 'Concluir ✓';
+    }
+    function show(i) {
+      if (i < 0 || i >= questions.length) return;
+      idx = i;
+      slot.innerHTML = '';
+      slot.appendChild(questionCard(questions[i], { number: i + 1, onSolved: refresh }));
+      $('#snav').hidden = false;
+      refresh();
+      const top = slot.getBoundingClientRect().top;
+      if (top < 70 || top > innerHeight * 0.6) {
+        window.scrollTo({ top: scrollY + top - 140, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+    function finish() {
+      const d = solvedCount(questions);
+      const all = d === questions.length;
+      $('#snav').hidden = true;
+      chips.querySelectorAll('.chip').forEach(c => c.classList.remove('current'));
+      slot.innerHTML = `
+        <div class="result-card">
+          <div class="trophy" aria-hidden="true">${all ? '🏆' : '💪'}</div>
+          <h2>${all ? withName('Parabéns! Você resolveu todas!') : `Você resolveu ${d} de ${questions.length}`}</h2>
+          <p>${all ? 'Que orgulho! Agora faça um simulado para testar o que aprendeu.'
+                   : 'Os números sem cor ali em cima são as questões que faltam. Volte nelas e tente de novo — você consegue!'}</p>
+          <div class="actions">
+            ${!all ? '<button type="button" class="btn btn-primary" id="pending">Ir para a próxima que falta</button>' : ''}
+            <a class="btn ${all ? 'btn-primary' : 'btn-ghost'}" href="#/simulados">Ir para os simulados</a>
+          </div>
+        </div>`;
+      if (all) bigCelebrate();
+      const p = $('#pending');
+      if (p) p.addEventListener('click', () => show(questions.findIndex(q => !state.solved[q.id])));
+    }
+    const first = questions.findIndex(q => !state.solved[q.id]);
+    show(first < 0 ? 0 : first);
+  }
+
+  function exercisesChapter(id) {
+    const ch = chapterById(id);
+    if (!ch) return notFound();
+    practiceView({
+      title: `✏️ Exercícios — Cap. ${ch.num}: ${ch.title}`,
+      subtitle: 'Uma questão por vez. Errou? Leia a explicação e tente de novo!',
+      questions: ch.questions,
+      color: ch.color,
+      back: '#/exercicios'
+    });
+  }
+
+  function desafio() {
+    practiceView({
+      title: '🔥 Desafio Final — 50 questões',
+      subtitle: 'Assuntos misturados dos três capítulos, do básico ao estilo ENEM. Use os números para pular entre as questões.',
+      questions: FINAL,
+      color: '#E0457B',
+      back: '#/'
+    });
+  }
+
+  /* ================= Simulados ================= */
+  const SIM_CONFIG = () => [
+    ...CHAPTERS.map(ch => ({ key: ch.id, title: `Cap. ${ch.num} — ${ch.title}`, n: 10, color: ch.color, icon: ch.icon })),
+    { key: 'geral', title: 'Simulado geral — todos os assuntos', n: 20, color: '#E0457B', icon: '🎯' }
+  ];
+
+  function simuladosMenu() {
+    const hist = state.sims.slice(0, 8);
+    app.innerHTML = `
+      <section class="page">
+        <header class="page-head"><span class="eyebrow">Provas</span><h1>📝 Simulados</h1>
+          <p>Funciona como uma prova de verdade: você responde tudo e só vê a correção no final. Tire <b>70% ou mais</b> para ser aprovado! As questões são sorteadas, então cada simulado é diferente.</p></header>
+        <div class="grid tiles">
+          ${SIM_CONFIG().map(s => `
+            <a class="tile" href="#/simulado/${s.key}" style="--c:${s.color}">
+              <span class="tile-icon" aria-hidden="true">${s.icon}</span>
+              <h3>${s.title}</h3>
+              <p>${s.n} questões · ⏱️ cronômetro</p>
+              <span class="tile-cta">Começar →</span>
+            </a>`).join('')}
+        </div>
+        <h2 class="section-title">Seus últimos resultados</h2>
+        ${hist.length ? `
+          <div class="table-wrap"><table class="tbl history">
+            <thead><tr><th>Data</th><th>Simulado</th><th>Acertos</th><th>Nota</th><th>Tempo</th></tr></thead>
+            <tbody>${hist.map(h => `<tr>
+              <td>${new Date(h.date).toLocaleDateString('pt-BR')}</td>
+              <td>${esc(h.title)}</td>
+              <td>${h.score}/${h.total}</td>
+              <td><span class="grade ${h.pct >= 70 ? 'ok' : 'bad'}">${h.pct}%</span></td>
+              <td>${fmtTime(h.secs)}</td></tr>`).join('')}</tbody>
+          </table></div>` : '<p class="muted">Você ainda não fez nenhum simulado. Que tal começar agora? 💪</p>'}
+      </section>`;
+  }
+
+  function simuladoRun(key) {
+    const cfg = SIM_CONFIG().find(s => s.key === key);
+    if (!cfg) return notFound();
+    const ch = chapterById(key);
+    const pool = ch ? ch.questions : [...ALL_CHAPTER_QS, ...FINAL];
+    const items = shuffle(pool).slice(0, cfg.n).map(q => ({ q, opts: shuffle([q.c, ...q.w]), ans: null }));
+    let secs = 0;
+
+    app.innerHTML = `
+      <section class="page sim" style="--c:${cfg.color}">
+        <a class="back" href="#/simulados">← Sair do simulado</a>
+        <header class="page-head"><span class="eyebrow">Simulado</span><h1>${cfg.icon} ${cfg.title}</h1>
+          <p>Responda com calma. A correção aparece no final.</p></header>
+        <div class="sim-bar">
+          <span>⏱️ <b id="timer">00:00</b></span>
+          <span><b id="answered">0</b>/${items.length} respondidas</span>
+          <button type="button" class="btn btn-primary" id="finish">Finalizar</button>
+        </div>
+        <div id="simList"></div>
+        <div class="center"><button type="button" class="btn btn-primary btn-lg" id="finish2">Finalizar simulado ✓</button></div>
+      </section>`;
+
+    const list = $('#simList');
+    items.forEach((it, i) => {
+      const card = document.createElement('article');
+      card.className = 'qcard sim-q';
+      card.innerHTML = `
+        <div class="qhead"><span class="qnum">Questão ${i + 1}</span>${it.q.t ? `<span class="tag">${it.q.t}</span>` : ''}<span class="lvl lvl-${slug(it.q.n)}">${it.q.n}</span></div>
+        <div class="qtext">${it.q.q}</div>
+        <div class="options" role="group" aria-label="Alternativas da questão ${i + 1}">
+          ${it.opts.map((o, j) => `<button type="button" class="opt" aria-pressed="false" data-j="${j}"><span class="letter">${LETTERS[j]}</span><span class="otext">${o}</span></button>`).join('')}
+        </div>`;
+      card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+        it.ans = it.opts[+b.dataset.j];
+        card.querySelectorAll('.opt').forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('selected');
+        b.setAttribute('aria-pressed', 'true');
+        card.classList.add('answered');
+        $('#answered').textContent = items.filter(x => x.ans !== null).length;
+      }));
+      list.appendChild(card);
+    });
+
+    const timer = setInterval(() => { secs++; const t = $('#timer'); if (t) t.textContent = fmtTime(secs); }, 1000);
+    cleanup = () => clearInterval(timer);
+
+    function finish() {
+      const missing = items.filter(x => x.ans === null).length;
+      if (missing && !window.confirm(`Ainda faltam ${missing} questão(ões) sem resposta. Quer finalizar mesmo assim?`)) return;
+      clearInterval(timer);
+      cleanup = null;
+      simResults(items, secs, cfg);
+    }
+    $('#finish').addEventListener('click', finish);
+    $('#finish2').addEventListener('click', finish);
+  }
+
+  function simResults(items, secs, cfg) {
+    const score = items.filter(x => x.ans === x.q.c).length;
+    const total = items.length;
+    const pct = Math.round((score / total) * 100);
+    const pass = pct >= 70;
+    const wrong = items.filter(x => x.ans !== x.q.c).map(x => x.q);
+    state.sims.unshift({ key: cfg.key, title: cfg.title, score, total, pct, secs, date: Date.now() });
+    state.sims = state.sims.slice(0, 30);
+    save();
+    if (score) addXP(score * 3);
+
+    let headline, text, emoji;
+    if (pct === 100) { emoji = '🏆'; headline = withName('Gabaritou! Nota máxima!'); text = 'Incrível! Você dominou esse conteúdo. Que tal o Desafio Final?'; }
+    else if (pass) { emoji = '🎉'; headline = withName('Aprovado! Mandou bem!'); text = 'Ótimo resultado! Revise as questões que errou para chegar nos 100%.'; }
+    else if (pct >= 40) { emoji = '💪'; headline = withName('Você está no caminho!'); text = 'Falta pouco! Refaça as questões erradas com as explicações e depois tente outro simulado.'; }
+    else { emoji = '🌱'; headline = withName('Todo começo é assim!'); text = 'Não desanime! Volte nas aulas, leia as explicações com calma e refaça as questões. Você vai evoluir muito!'; }
+
+    app.innerHTML = `
+      <section class="page" style="--c:${cfg.color}">
+        <a class="back" href="#/simulados">← Simulados</a>
+        <div class="result-card big">
+          <div class="trophy" aria-hidden="true">${emoji}</div>
+          <div class="score-ring ${pass ? 'ok' : 'bad'}" style="--p:${pct}"><span>${pct}%</span></div>
+          <h1>${headline}</h1>
+          <p class="result-line">Você acertou <b>${score} de ${total}</b> em <b>${fmtTime(secs)}</b>${score ? ` · +${score * 3} XP` : ''}</p>
+          <p>${text}</p>
+          <div class="actions">
+            ${wrong.length ? '<button type="button" class="btn btn-primary" id="redo">🔁 Refazer as que errei (com explicação)</button>' : ''}
+            <a class="btn btn-ghost" href="#/simulado/${cfg.key}">Novo simulado</a>
+          </div>
+        </div>
+        <h2 class="section-title">Correção</h2>
+        <div class="review">
+          ${items.map((x, i) => {
+            const ok = x.ans === x.q.c;
+            return `<details class="rev ${ok ? 'ok' : 'bad'}" ${ok ? '' : 'open'}>
+              <summary><span class="rev-icon" aria-hidden="true">${ok ? '✔' : '✘'}</span> Questão ${i + 1} <span class="sr-only">${ok ? 'certa' : 'errada'}</span></summary>
+              <div class="qtext">${x.q.q}</div>
+              <p><b>Sua resposta:</b> ${x.ans === null ? '<i>em branco</i>' : x.ans}</p>
+              ${ok ? '' : `<p><b>Resposta certa:</b> ${x.q.c}</p>`}
+              <div class="exp">${x.q.e}</div>
+            </details>`;
+          }).join('')}
+        </div>
+      </section>`;
+    window.scrollTo(0, 0);
+    if (pass) setTimeout(bigCelebrate, 250);
+    const redo = $('#redo');
+    if (redo) redo.addEventListener('click', () => {
+      practiceView({
+        title: '🔁 Refazendo as questões do simulado',
+        subtitle: 'Agora com explicação! Se errar de novo, leia com calma e tente outra vez.',
+        questions: wrong,
+        color: cfg.color,
+        back: '#/simulados',
+        backLabel: '← Simulados'
+      });
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function notFound() {
+    app.innerHTML = `<section class="page center"><div class="result-card"><div class="trophy" aria-hidden="true">🧭</div>
+      <h1>Página não encontrada</h1><p>Parece que esse caminho não existe.</p>
+      <div class="actions"><a class="btn btn-primary" href="#/">Voltar para a apostila</a></div></div></section>`;
+  }
+
+  /* ================= Rotas ================= */
+  let cleanup = null;
+  function route() {
+    if (cleanup) { cleanup(); cleanup = null; }
+    const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    switch (a) {
+      case undefined: home(); break;
+      case 'cap': chapterView(b); break;
+      case 'aula': lessonView(b, Number(c) || 0); break;
+      case 'exercicios': b ? exercisesChapter(b) : exercisesHub(); break;
+      case 'simulados': simuladosMenu(); break;
+      case 'simulado': simuladoRun(b); break;
+      case 'desafio': desafio(); break;
+      default: notFound();
+    }
+    const current = a === 'simulado' ? 'simulados' : (a === 'cap' || a === 'aula' ? '' : a || '');
+    document.querySelectorAll('.nav a').forEach(l => {
+      if (l.dataset.route === current) l.setAttribute('aria-current', 'page');
+      else l.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+    updateXP();
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+
+</script>
 </body>
 </html>
